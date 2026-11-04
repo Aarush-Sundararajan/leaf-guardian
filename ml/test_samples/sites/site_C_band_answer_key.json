@@ -1,0 +1,105 @@
+{
+  "source": "SoyNet_leaf_health_classification",
+  "grid": [
+    4,
+    4
+  ],
+  "tiles": [
+    {
+      "row": 1,
+      "col": 1,
+      "label": "healthy",
+      "file": "SoyNet_leaf_health_classification__data_train-00000-of-00021_44.jpg"
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "label": "healthy",
+      "file": "SoyNet_leaf_health_classification__data_train-00001-of-00021_71.jpg"
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "label": "healthy",
+      "file": "SoyNet_leaf_health_classification__data_train-00000-of-00021_136.jpg"
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "label": "stressed",
+      "file": "SoyNet_leaf_health_classification__data_train-00005-of-00021_67.jpg"
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "label": "healthy",
+      "file": "SoyNet_leaf_health_classification__data_train-00001-of-00021_42.jpg"
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "label": "healthy",
+      "file": "SoyNet_leaf_health_classification__data_train-00001-of-00021_24.jpg"
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "label": "stressed",
+      "file": "SoyNet_leaf_health_classification__data_train-00007-of-00021_65.jpg"
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "label": "stressed",
+      "file": "SoyNet_leaf_health_classification__data_train-00013-of-00021_162.jpg"
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "label": "healthy",
+      "file": "SoyNet_leaf_health_classification__data_train-00000-of-00021_164.jpg"
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "label": "stressed",
+      "file": "SoyNet_leaf_health_classification__data_train-00017-of-00021_62.jpg"
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "label": "stressed",
+      "file": "SoyNet_leaf_health_classification__data_train-00015-of-00021_85.jpg"
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "label": "healthy",
+      "file": "SoyNet_leaf_health_classification__data_train-00000-of-00021_129.jpg"
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "label": "stressed",
+      "file": "SoyNet_leaf_health_classification__data_train-00004-of-00021_55.jpg"
+    },
+    {
+      "row": 4,
+      "col": 2,
+      "label": "stressed",
+      "file": "SoyNet_leaf_health_classification__data_train-00019-of-00021_18.jpg"
+    },
+    {
+      "row": 4,
+      "col": 3,
+      "label": "healthy",
+      "file": "SoyNet_leaf_health_classification__data_train-00002-of-00021_78.jpg"
+    },
+    {
+      "row": 4,
+      "col": 4,
+      "label": "healthy",
+      "file": "SoyNet_leaf_health_classification__data_train-00001-of-00021_149.jpg"
+    }
+  ]
+}

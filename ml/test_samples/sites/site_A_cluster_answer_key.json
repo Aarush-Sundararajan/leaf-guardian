@@ -1,0 +1,105 @@
+{
+  "source": "soybean_leaf_wilt_classification_2",
+  "grid": [
+    4,
+    4
+  ],
+  "tiles": [
+    {
+      "row": 1,
+      "col": 1,
+      "label": "stressed",
+      "file": "soybean_leaf_wilt_classification_2__data_train-00000-of-00002_503.jpg"
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "label": "stressed",
+      "file": "soybean_leaf_wilt_classification_2__data_train-00001-of-00002_680.jpg"
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "label": "healthy",
+      "file": "soybean_leaf_wilt_classification_2__data_train-00001-of-00002_542.jpg"
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "label": "healthy",
+      "file": "soybean_leaf_wilt_classification_2__data_train-00001-of-00002_682.jpg"
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "label": "stressed",
+      "file": "soybean_leaf_wilt_classification_2__data_train-00000-of-00002_749.jpg"
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "label": "stressed",
+      "file": "soybean_leaf_wilt_classification_2__data_train-00001-of-00002_207.jpg"
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "label": "healthy",
+      "file": "soybean_leaf_wilt_classification_2__data_train-00000-of-00002_405.jpg"
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "label": "healthy",
+      "file": "soybean_leaf_wilt_classification_2__data_train-00001-of-00002_548.jpg"
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "label": "healthy",
+      "file": "soybean_leaf_wilt_classification_2__data_train-00001-of-00002_932.jpg"
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "label": "healthy",
+      "file": "soybean_leaf_wilt_classification_2__data_train-00000-of-00002_23.jpg"
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "label": "healthy",
+      "file": "soybean_leaf_wilt_classification_2__data_train-00001-of-00002_613.jpg"
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "label": "healthy",
+      "file": "soybean_leaf_wilt_classification_2__data_train-00000-of-00002_217.jpg"
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "label": "healthy",
+      "file": "soybean_leaf_wilt_classification_2__data_train-00001-of-00002_900.jpg"
+    },
+    {
+      "row": 4,
+      "col": 2,
+      "label": "healthy",
+      "file": "soybean_leaf_wilt_classification_2__data_train-00000-of-00002_739.jpg"
+    },
+    {
+      "row": 4,
+      "col": 3,
+      "label": "healthy",
+      "file": "soybean_leaf_wilt_classification_2__data_train-00001-of-00002_510.jpg"
+    },
+    {
+      "row": 4,
+      "col": 4,
+      "label": "stressed",
+      "file": "soybean_leaf_wilt_classification_2__data_train-00001-of-00002_637.jpg"
+    }
+  ]
+}

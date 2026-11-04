@@ -5,3 +5,8 @@ data/sentinel_data/2022_aug/
 
 # Unblurred originals of photos containing people — never commit
 data/drone_imagery/_private_originals/
+
+# Local ML environment, datasets, and model weights
+.venv/
+ml/data/
+ml/runs/

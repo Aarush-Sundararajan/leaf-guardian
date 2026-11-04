@@ -1,0 +1,28 @@
+============================================================
+LEAF GUARDIAN SITE HEALTH REPORT (neural network)
+Site: site_A_cluster
+Date: 2026-11-03 20:07
+Grid: 4 x 4 zones (16 with plants, 0 without)
+============================================================
+SUMMARY
+  Critical:         4 zones (25% of plant zones)
+  Action Needed:    0 zones (0% of plant zones)
+  Monitor:          0 zones (0% of plant zones)
+  Healthy:         12 zones (75% of plant zones)
+  Overall plant health score: 0.75 / 1.00
+============================================================
+WHERE TO FOCUS
+  #1  UPPER-LEFT area: 3 zone(s), worst tier Critical, avg score 0.10
+      Zones (row,col): (1,1), (1,2), (2,2)
+      Action: Immediate intervention required — likely plant loss without action within 48 hours
+  #2  LOWER-RIGHT area: 1 zone(s), worst tier Critical, avg score 0.09
+      Zones (row,col): (4,4)
+      Action: Immediate intervention required — likely plant loss without action within 48 hours
+============================================================
+METHOD
+  Each zone scored by a convnext_tiny.fb_in22k_ft_in1k neural network fine-tuned to tell healthy
+  from stressed vegetation (disease, nutrient deficiency, wilting). Score = probability the
+  zone is healthy. Zones with under 15% vegetation pixels are marked "No plants".
+  Focus areas are groups of neighbouring Action Needed / Critical zones, ranked by
+  severity x size. Visible-light only: confirm flagged areas on the ground.
+============================================================
