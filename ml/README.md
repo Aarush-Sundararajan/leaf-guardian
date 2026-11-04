@@ -63,6 +63,22 @@ Side-by-side with the rule-based scorer: [`figures/nn_vs_rules_real_photos.jpg`]
   <br><sub>Left: answer key (red = wilting soybean). Middle: grid mode. Right: area mode. Both find problem area #1 upper-left and #2 lower-right.</sub>
 </p>
 
+## Try it: Site Analyzer app
+
+A local web app for testing the model on any image. Upload a drone photo or a stitched site image (or click a sample) to get the problem-area map, the health heatmap, a ranked "where to focus" list, a table of every plant found, and a downloadable report.
+
+```bash
+.venv/Scripts/python -m pip install flask      # one time
+.venv/Scripts/python ml/app.py                 # then open http://127.0.0.1:7860
+```
+
+- **What kind of image?** Choose *Site / drone survey* (many plants; the default) or *Close-up* (one plant fills the photo). The model looks through windows sized relative to the image, so this matters. A healthy close-up scored 0.39 with site-sized windows but 0.86 in close-up mode.
+- **Drone resolution (optional):** cm per pixel. When set, problem areas are reported in **m²**.
+- Images under 1,000 px get a warning: the model needs leaf-level detail, so tiny images are less reliable.
+- The model loads once onto the GPU. Each analysis takes about 2–4 s.
+
+<p align="center"><img src="figures/site_analyzer_app.jpg" width="85%" alt="Site Analyzer app"></p>
+
 ## How it works
 
 ### Training data
@@ -146,6 +162,7 @@ py -m venv .venv
 # 3. analyze a site (area mode: plants + problem areas), or grid mode
 .venv/Scripts/python ml/analyze_areas.py data/drone_imagery/grid_test
 .venv/Scripts/python ml/analyze_areas.py path/to/composite.jpg --gsd 0.5   # 0.5 cm/pixel -> areas in m²
+.venv/Scripts/python ml/analyze_areas.py path/to/closeup.jpg --closeup      # one plant fills the photo
 .venv/Scripts/python ml/analyze_site.py data/drone_imagery/grid_test
 .venv/Scripts/python ml/analyze_site.py path/to/composite.png --grid 8
 
@@ -161,6 +178,7 @@ py -m venv .venv
 | `train.py` | Two-phase transfer-learning training |
 | `evaluate.py` | Test-set accuracy, ROC-AUC, confusion matrix, per-source accuracy |
 | `health_model.py` | Load the model; score a list of crops or a whole image grid |
+| `app.py` | **Site Analyzer web app: upload an image, get the full analysis in the browser** |
 | `analyze_areas.py` | **Full-site analysis by area: health heatmap, individual plants, ranked problem areas** |
 | `analyze_site.py` | Full-site analysis on a fixed grid: zone scores, tiers, focus areas |
 | `compare_on_site_photos.py` | Side-by-side: neural network vs. rule-based scorer on our photos |

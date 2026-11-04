@@ -36,8 +36,12 @@ from rgb_health import (TIER_COLORS_BGR, TIER_CRITICAL, TIER_HEALTHY, TIER_MONIT
 from stitch_grid import scan_grid_folder, stitch_composite   # noqa: E402
 from health_model import load_model, score_crops   # noqa: E402
 
-WORK_SIZE = 1600          # long side of the working image, in pixels
-SCALES = (1 / 4, 1 / 8)   # window size as a fraction of the short side
+WORK_SIZE = 1600          # long side of the working image, in pixels (never enlarged)
+# Window size as a fraction of the short side. The right size depends on how zoomed-in the image is:
+# small windows find individual patches in a site survey; a close-up of one plant needs big windows,
+# or the network sees only fragments of a leaf (tested: healthy close-up scored 0.39 at 1/8, 0.87 at 1/2).
+SCALES = {'site': (1 / 4, 1 / 8), 'closeup': (1 / 2, 1 / 3)}
+MIN_WINDOW = 96           # pixels; smaller windows get blurry when upscaled and read as stressed
 STRIDE = 1 / 3            # window step as a fraction of the window size
 PROBLEM_BELOW = 0.40      # health below this (Action Needed / Critical) counts as a problem
 MIN_AREA = 0.002          # ignore problem areas / plants smaller than 0.2% of the image
@@ -57,7 +61,7 @@ def load_site(path):
         if composite is None:
             raise FileNotFoundError(path)
     h, w = composite.shape[:2]
-    scale = WORK_SIZE / max(h, w)
+    scale = min(1.0, WORK_SIZE / max(h, w))
     work = cv2.resize(composite, (round(w * scale), round(h * scale)), interpolation=cv2.INTER_AREA)
     return composite, work, scale
 
@@ -66,14 +70,14 @@ def load_site(path):
 # 1. Health heatmap
 # ---------------------------------------------------------------------------
 
-def health_heatmap(model, meta, bgr):
+def health_heatmap(model, meta, bgr, scales=SCALES['site']):
     """Dense P(healthy) map from overlapping windows at several scales, Hann-weighted."""
     H, W = bgr.shape[:2]
     rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
     acc = np.zeros((H, W), np.float32)
     wsum = np.zeros((H, W), np.float32)
-    for frac in SCALES:
-        p = max(48, int(min(H, W) * frac))
+    for frac in scales:
+        p = min(min(H, W), max(MIN_WINDOW, int(min(H, W) * frac)))
         step = max(8, int(p * STRIDE))
         ys = list(range(0, max(1, H - p + 1), step)) + [max(0, H - p)]
         xs = list(range(0, max(1, W - p + 1), step)) + [max(0, W - p)]
@@ -268,6 +272,38 @@ def report(label, heat, veg, plants, areas, gsd):
     return '\n'.join(lines)
 
 
+def analyze(composite, model, meta, label='site', gsd=None, kind='site'):
+    """Run the full area analysis on one BGR image. Used by main() and by the web app (app.py).
+
+    kind: 'site' (drone survey / stitched image, many plants) or 'closeup' (one plant fills the photo).
+    Returns a dict with the working image, heatmap, vegetation mask, plants, problem areas,
+    rendered map / heatmap images, the text report, and a JSON-ready summary.
+    """
+    h, w = composite.shape[:2]
+    scale = min(1.0, WORK_SIZE / max(h, w))
+    work = cv2.resize(composite, (round(w * scale), round(h * scale)), interpolation=cv2.INTER_AREA)
+    with torch.no_grad():
+        heat = health_heatmap(model, meta, work, SCALES[kind])
+    veg = vegetation_mask(work)
+    px_per_m2 = (100 / (gsd / scale)) ** 2 if gsd else None
+    plants = plants_table(split_plants(veg), heat, px_per_m2)
+    areas = problem_areas(heat, veg, px_per_m2)
+    strip = lambda d: {k: v for k, v in d.items() if k != 'mask'}   # noqa: E731
+    return {
+        'work': work, 'heat': heat, 'veg': veg, 'plants': plants, 'areas': areas,
+        'map_img': draw_map(work, veg, plants, areas),
+        'heat_img': draw_heatmap(work, heat, veg),
+        'report': report(label, heat, veg, plants, areas, gsd),
+        'summary': {
+            'site': label, 'model': meta['model'], 'kind': kind,
+            'overall_health': float(heat[veg].mean()) if veg.any() else None,
+            'plant_cover': float(veg.mean()),
+            'tier_counts': {t: sum(p['tier'] == t for p in plants) for t in TIER_ORDER},
+            'plants': [strip(p) for p in plants], 'problem_areas': [strip(x) for x in areas],
+        },
+    }
+
+
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
     ap = argparse.ArgumentParser()
@@ -275,35 +311,24 @@ def main():
     ap.add_argument('--run', default='health_v2', help='trained model run in ml/runs/')
     ap.add_argument('--gsd', type=float, default=None,
                     help='ground sample distance of the ORIGINAL image in cm per pixel (for m² areas)')
+    ap.add_argument('--closeup', action='store_true', help='image is a close-up of one plant, not a site survey')
     ap.add_argument('--out', default=None)
     a = ap.parse_args()
 
-    composite, work, scale = load_site(a.site)
+    composite, _, _ = load_site(a.site)
     model, meta = load_model(os.path.join('ml', 'runs', a.run, 'best.pt'))
-    with torch.no_grad():
-        heat = health_heatmap(model, meta, work)
-    veg = vegetation_mask(work)
-    px_per_m2 = None
-    if a.gsd:
-        cm_per_work_px = a.gsd / scale
-        px_per_m2 = (100 / cm_per_work_px) ** 2
-    plants = plants_table(split_plants(veg), heat, px_per_m2)
-    areas = problem_areas(heat, veg, px_per_m2)
-
     label = os.path.basename(os.path.normpath(a.site if os.path.isdir(a.site) else os.path.splitext(a.site)[0]))
+    r = analyze(composite, model, meta, label, a.gsd, 'closeup' if a.closeup else 'site')
+
     base = a.site if os.path.isdir(a.site) else os.path.dirname(a.site)
     out = a.out or os.path.join(base, 'nn_results')
     os.makedirs(out, exist_ok=True)
-    cv2.imwrite(os.path.join(out, f'area_map_{label}.jpg'), draw_map(work, veg, plants, areas), [cv2.IMWRITE_JPEG_QUALITY, 90])
-    cv2.imwrite(os.path.join(out, f'area_heatmap_{label}.jpg'), draw_heatmap(work, heat, veg), [cv2.IMWRITE_JPEG_QUALITY, 90])
-    text = report(label, heat, veg, plants, areas, a.gsd)
+    cv2.imwrite(os.path.join(out, f'area_map_{label}.jpg'), r['map_img'], [cv2.IMWRITE_JPEG_QUALITY, 90])
+    cv2.imwrite(os.path.join(out, f'area_heatmap_{label}.jpg'), r['heat_img'], [cv2.IMWRITE_JPEG_QUALITY, 90])
     with open(os.path.join(out, f'area_report_{label}.txt'), 'w', encoding='utf-8') as f:
-        f.write(text + '\n')
-    strip = lambda d: {k: v for k, v in d.items() if k != 'mask'}   # noqa: E731
-    json.dump({'site': label, 'plants': [strip(p) for p in plants], 'problem_areas': [strip(x) for x in areas],
-               'overall_health': float(heat[veg].mean()) if veg.any() else None, 'model': meta['model']},
-              open(os.path.join(out, f'area_{label}.json'), 'w'), indent=2)
-    print(text)
+        f.write(r['report'] + '\n')
+    json.dump(r['summary'], open(os.path.join(out, f'area_{label}.json'), 'w'), indent=2)
+    print(r['report'])
     print('saved to', out)
 
 
