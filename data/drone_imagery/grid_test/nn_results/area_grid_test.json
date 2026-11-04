@@ -1,0 +1,203 @@
+{
+  "site": "grid_test",
+  "plants": [
+    {
+      "score": 0.3546687066555023,
+      "tier": "Action Needed",
+      "pixels": 120634,
+      "size": "6.3% of site",
+      "location": "upper-left",
+      "center_xy": [
+        243,
+        157
+      ],
+      "id": 1
+    },
+    {
+      "score": 0.45562058687210083,
+      "tier": "Monitor",
+      "pixels": 75447,
+      "size": "3.9% of site",
+      "location": "upper-left",
+      "center_xy": [
+        165,
+        371
+      ],
+      "id": 2
+    },
+    {
+      "score": 0.5721245408058167,
+      "tier": "Monitor",
+      "pixels": 6841,
+      "size": "0.4% of site",
+      "location": "middle-left",
+      "center_xy": [
+        118,
+        654
+      ],
+      "id": 3
+    },
+    {
+      "score": 0.5905666351318359,
+      "tier": "Monitor",
+      "pixels": 49352,
+      "size": "2.6% of site",
+      "location": "center",
+      "center_xy": [
+        702,
+        595
+      ],
+      "id": 4
+    },
+    {
+      "score": 0.6328993439674377,
+      "tier": "Monitor",
+      "pixels": 72632,
+      "size": "3.8% of site",
+      "location": "upper-center",
+      "center_xy": [
+        549,
+        445
+      ],
+      "id": 5
+    },
+    {
+      "score": 0.7001163363456726,
+      "tier": "Healthy",
+      "pixels": 120789,
+      "size": "6.3% of site",
+      "location": "upper-center",
+      "center_xy": [
+        664,
+        114
+      ],
+      "id": 6
+    },
+    {
+      "score": 0.7547476291656494,
+      "tier": "Healthy",
+      "pixels": 9929,
+      "size": "0.5% of site",
+      "location": "middle-right",
+      "center_xy": [
+        833,
+        605
+      ],
+      "id": 7
+    },
+    {
+      "score": 0.7970905303955078,
+      "tier": "Healthy",
+      "pixels": 25312,
+      "size": "1.3% of site",
+      "location": "upper-left",
+      "center_xy": [
+        259,
+        513
+      ],
+      "id": 8
+    },
+    {
+      "score": 0.8029537796974182,
+      "tier": "Healthy",
+      "pixels": 21986,
+      "size": "1.1% of site",
+      "location": "middle-left",
+      "center_xy": [
+        356,
+        764
+      ],
+      "id": 9
+    },
+    {
+      "score": 0.8100367188453674,
+      "tier": "Healthy",
+      "pixels": 18975,
+      "size": "1.0% of site",
+      "location": "middle-left",
+      "center_xy": [
+        398,
+        630
+      ],
+      "id": 10
+    },
+    {
+      "score": 0.8132770657539368,
+      "tier": "Healthy",
+      "pixels": 136358,
+      "size": "7.1% of site",
+      "location": "upper-right",
+      "center_xy": [
+        984,
+        297
+      ],
+      "id": 11
+    },
+    {
+      "score": 0.8302564024925232,
+      "tier": "Healthy",
+      "pixels": 25311,
+      "size": "1.3% of site",
+      "location": "center",
+      "center_xy": [
+        701,
+        823
+      ],
+      "id": 12
+    },
+    {
+      "score": 0.8665058612823486,
+      "tier": "Healthy",
+      "pixels": 15094,
+      "size": "0.8% of site",
+      "location": "middle-right",
+      "center_xy": [
+        1023,
+        847
+      ],
+      "id": 13
+    },
+    {
+      "score": 0.9292593002319336,
+      "tier": "Healthy",
+      "pixels": 19754,
+      "size": "1.0% of site",
+      "location": "middle-right",
+      "center_xy": [
+        859,
+        823
+      ],
+      "id": 14
+    }
+  ],
+  "problem_areas": [
+    {
+      "score": 0.19749000668525696,
+      "tier": "Critical",
+      "pixels": 100035,
+      "size": "5.2% of site",
+      "location": "upper-left",
+      "center_xy": [
+        125,
+        198
+      ],
+      "priority": 80279.08718124032,
+      "rank": 1
+    },
+    {
+      "score": 0.3607729971408844,
+      "tier": "Action Needed",
+      "pixels": 16488,
+      "size": "0.9% of site",
+      "location": "center",
+      "center_xy": [
+        605,
+        576
+      ],
+      "priority": 10539.574823141098,
+      "rank": 2
+    }
+  ],
+  "overall_health": 0.6496894955635071,
+  "model": "convnext_tiny.fb_in22k_ft_in1k"
+}

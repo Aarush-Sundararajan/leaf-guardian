@@ -81,7 +81,26 @@ Each source's classes were mapped to `healthy` or `stressed`. Ambiguous classes 
 - **Augmentation chosen for drone use:** random crops covering 25–100% of each image (so the model learns from partial views like a grid zone), flips in every direction (aerial images have no "up"), rotation, and strong brightness / contrast / white-balance changes (drone cameras vary a lot).
 - **Class weights** balance the loss, since stressed images outnumber healthy ones about 3.4 : 1.
 
-### Scoring a full site
+### Scoring a full site: area mode (recommended)
+
+`analyze_areas.py` finds **individual plants and problem areas** instead of using a fixed grid:
+
+1. **Health heatmap.** The network slides across the stitched image in overlapping windows at two scales. Each pixel's health is the weighted average of every window covering it, which gives a smooth map.
+2. **Plants.** Vegetation pixels are found by color (shadows enclosed by foliage are filled in). Touching plants are separated with a distance-transform **watershed**, and each plant / patch gets its own health score and tier.
+3. **Problem areas.** Connected plant regions scoring below 0.40 (*Action Needed* / *Critical*) are outlined along the real plant shapes. They are ranked by severity × size, with a location, a size (% of site, or **m²** when `--gsd` gives the drone's cm-per-pixel resolution), and a recommended action.
+
+| Mock site (known answer) | Result |
+|:--|:--|
+| Site A: stressed block upper-left + one tile lower-right | #1 upper-left, #2 lower-right ✔ |
+| Site C: diagonal band covering 50% of the site | #1 = 49% of site ✔, plus one 0.7% false alarm |
+
+<p align="center">
+  <img src="figures/area_map_real_photos.jpg" width="45%" alt="Area-mode map of real overhead photos">
+  <img src="figures/area_heatmap_real_photos.jpg" width="45%" alt="Health heatmap">
+  <br><sub>Left: plants outlined and colored by tier, with numbered problem areas. Right: health heatmap (red = unhealthy, blue = healthy).</sub>
+</p>
+
+### Scoring a full site: grid mode
 
 `analyze_site.py` takes a stitched image, or a folder of `row.col.jpg` photos that it stitches first, and then:
 
@@ -109,7 +128,9 @@ py -m venv .venv
 .venv/Scripts/python ml/train.py --batch 48 --epochs 8 --run health_v1
 .venv/Scripts/python ml/evaluate.py --run health_v1
 
-# 3. analyze a site: a folder of row.col.jpg photos, or one stitched image
+# 3. analyze a site (area mode: plants + problem areas), or grid mode
+.venv/Scripts/python ml/analyze_areas.py data/drone_imagery/grid_test
+.venv/Scripts/python ml/analyze_areas.py path/to/composite.jpg --gsd 0.5   # 0.5 cm/pixel -> areas in m²
 .venv/Scripts/python ml/analyze_site.py data/drone_imagery/grid_test
 .venv/Scripts/python ml/analyze_site.py path/to/composite.png --grid 8
 
@@ -124,7 +145,8 @@ py -m venv .venv
 | `train.py` | Two-phase transfer-learning training |
 | `evaluate.py` | Test-set accuracy, ROC-AUC, confusion matrix, per-source accuracy |
 | `health_model.py` | Load the model; score a list of crops or a whole image grid |
-| `analyze_site.py` | **Full-site analysis: zone scores, tiers, focus areas, report** |
+| `analyze_areas.py` | **Full-site analysis by area: health heatmap, individual plants, ranked problem areas** |
+| `analyze_site.py` | Full-site analysis on a fixed grid: zone scores, tiers, focus areas |
 | `compare_on_site_photos.py` | Side-by-side: neural network vs. rule-based scorer on our photos |
 | `label_tool.py` | Keyboard tool to label grid cells (H / S / D / N) for fine-tuning |
 
