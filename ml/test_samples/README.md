@@ -12,6 +12,14 @@ About two healthy and two stressed photos from each of the 11 training sources. 
 
 This prints the model's prediction and confidence for every photo and saves a labeled gallery, `ml/test_samples/individual_predictions.png`.
 
+## `individual_ca_natives/`: 24 California native plants
+
+Held-out iNaturalist photos of California native species. The filename gives the true label and the species (`stressed__California-buckeye__12.jpg`). Photographer credits are in `CREDITS.txt`.
+
+```bash
+.venv/Scripts/python ml/predict.py ml/test_samples/individual_ca_natives
+```
+
 ## `sites/`: mock stitched sites
 
 Each site is a 4 × 4 mosaic of test images from **one** source, so it looks like a single field. A few tiles are stressed in a known pattern:
@@ -22,7 +30,7 @@ Each site is a 4 × 4 mosaic of test images from **one** source, so it looks lik
 | `site_B_all_healthy.jpg` | All healthy (checks for false alarms) | SoyNet |
 | `site_C_band.jpg` | Diagonal band of stressed tiles | SoyNet |
 
-The answer keys are `<site>_answer_key.png` (green = healthy, red = stressed) and `.json`. Run the full-site analysis with a 4 × 4 grid so the zones line up with the tiles:
+The answer keys are `<site>_answer_key.png` (green = healthy, red = stressed) and `.json`. Try area mode (`ml/analyze_areas.py <site>.jpg`), or run grid mode with a 4 × 4 grid so the zones line up with the tiles:
 
 ```bash
 .venv/Scripts/python ml/analyze_site.py ml/test_samples/sites/site_A_cluster.jpg --grid 4

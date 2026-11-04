@@ -2,7 +2,7 @@
   "site": "site_A_cluster",
   "plants": [
     {
-      "score": 0.3132186532020569,
+      "score": 0.2568373680114746,
       "tier": "Action Needed",
       "pixels": 142802,
       "size": "5.6% of site",
@@ -14,7 +14,7 @@
       "id": 1
     },
     {
-      "score": 0.3306562304496765,
+      "score": 0.3470187187194824,
       "tier": "Action Needed",
       "pixels": 238798,
       "size": "9.3% of site",
@@ -26,7 +26,7 @@
       "id": 2
     },
     {
-      "score": 0.4334527850151062,
+      "score": 0.4020339250564575,
       "tier": "Monitor",
       "pixels": 245504,
       "size": "9.6% of site",
@@ -38,7 +38,7 @@
       "id": 3
     },
     {
-      "score": 0.6400328278541565,
+      "score": 0.6221404075622559,
       "tier": "Monitor",
       "pixels": 283237,
       "size": "11.1% of site",
@@ -50,7 +50,7 @@
       "id": 4
     },
     {
-      "score": 0.8815430402755737,
+      "score": 0.8453022241592407,
       "tier": "Healthy",
       "pixels": 142156,
       "size": "5.6% of site",
@@ -62,31 +62,7 @@
       "id": 5
     },
     {
-      "score": 0.9064674973487854,
-      "tier": "Healthy",
-      "pixels": 146627,
-      "size": "5.7% of site",
-      "location": "lower-left",
-      "center_xy": [
-        344,
-        1434
-      ],
-      "id": 6
-    },
-    {
-      "score": 0.924858570098877,
-      "tier": "Healthy",
-      "pixels": 131712,
-      "size": "5.1% of site",
-      "location": "lower-left",
-      "center_xy": [
-        124,
-        1193
-      ],
-      "id": 7
-    },
-    {
-      "score": 0.9499194622039795,
+      "score": 0.9458885192871094,
       "tier": "Healthy",
       "pixels": 101913,
       "size": "4.0% of site",
@@ -95,10 +71,34 @@
         940,
         1499
       ],
+      "id": 6
+    },
+    {
+      "score": 0.9475457072257996,
+      "tier": "Healthy",
+      "pixels": 146627,
+      "size": "5.7% of site",
+      "location": "lower-left",
+      "center_xy": [
+        344,
+        1434
+      ],
+      "id": 7
+    },
+    {
+      "score": 0.9481326341629028,
+      "tier": "Healthy",
+      "pixels": 131712,
+      "size": "5.1% of site",
+      "location": "lower-left",
+      "center_xy": [
+        124,
+        1193
+      ],
       "id": 8
     },
     {
-      "score": 0.9561821222305298,
+      "score": 0.9532302021980286,
       "tier": "Healthy",
       "pixels": 816877,
       "size": "31.9% of site",
@@ -112,32 +112,32 @@
   ],
   "problem_areas": [
     {
-      "score": 0.12809404730796814,
+      "score": 0.1363258957862854,
       "tier": "Critical",
-      "pixels": 366278,
-      "size": "14.3% of site",
+      "pixels": 360572,
+      "size": "14.1% of site",
       "location": "upper-left",
       "center_xy": [
-        351,
-        359
+        356,
+        350
       ],
-      "priority": 319359.96854013205,
+      "priority": 311416.6991045475,
       "rank": 1
     },
     {
-      "score": 0.1578824669122696,
+      "score": 0.10894039273262024,
       "tier": "Critical",
-      "pixels": 113892,
-      "size": "4.4% of site",
+      "pixels": 125567,
+      "size": "4.9% of site",
       "location": "lower-right",
       "center_xy": [
-        1428,
-        1411
+        1416,
+        1400
       ],
-      "priority": 95910.45007842779,
+      "priority": 111887.68170574307,
       "rank": 2
     }
   ],
-  "overall_health": 0.7417892813682556,
+  "overall_health": 0.7347571849822998,
   "model": "convnext_tiny.fb_in22k_ft_in1k"
 }

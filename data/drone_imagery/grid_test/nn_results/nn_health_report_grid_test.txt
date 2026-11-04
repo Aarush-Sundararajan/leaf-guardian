@@ -1,22 +1,20 @@
 ============================================================
 LEAF GUARDIAN SITE HEALTH REPORT (neural network)
 Site: grid_test
-Date: 2026-11-03 20:07
+Date: 2026-11-03 21:27
 Grid: 6 x 6 zones (20 with plants, 16 without)
 ============================================================
 SUMMARY
   Critical:         1 zones (5% of plant zones)
-  Action Needed:    1 zones (5% of plant zones)
-  Monitor:          1 zones (5% of plant zones)
-  Healthy:         17 zones (85% of plant zones)
-  Overall plant health score: 0.79 / 1.00
+  Action Needed:    0 zones (0% of plant zones)
+  Monitor:          0 zones (0% of plant zones)
+  Healthy:         19 zones (95% of plant zones)
+  Overall plant health score: 0.91 / 1.00
 ============================================================
 WHERE TO FOCUS
-  #1  UPPER-LEFT area: 2 zone(s), worst tier Critical, avg score 0.15
-      Zones (row,col): (1,1), (1,2)
+  #1  MIDDLE-RIGHT area: 1 zone(s), worst tier Critical, avg score 0.14
+      Zones (row,col): (4,5)
       Action: Immediate intervention required — likely plant loss without action within 48 hours
-
-  Also keep an eye on 1 Monitor zone(s): (1,4)
 ============================================================
 METHOD
   Each zone scored by a convnext_tiny.fb_in22k_ft_in1k neural network fine-tuned to tell healthy

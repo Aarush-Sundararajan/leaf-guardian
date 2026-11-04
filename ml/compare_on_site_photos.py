@@ -64,7 +64,7 @@ def draw(ax, rgb, scores, title, mask=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--run', default='health_v1')
+    ap.add_argument('--run', default='health_v2')
     a = ap.parse_args()
     model, meta = load_model(os.path.join('ml', 'runs', a.run, 'best.pt'))
 

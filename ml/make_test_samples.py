@@ -119,6 +119,29 @@ def main():
                   open(os.path.join(sites, f'{name}_answer_key.json'), 'w'), indent=2)
         print(f'{name}: built from {SHORT[source]} test images')
 
+    # California natives (iNaturalist), with species names in the filename
+    ca = os.path.join(OUT, 'individual_ca_natives')
+    os.makedirs(ca, exist_ok=True)
+    meta = {}
+    attr = os.path.join('ml', 'data', 'raw', 'inat_ca_natives', 'attribution.csv')
+    if os.path.exists(attr):
+        import csv
+        with open(attr, encoding='utf-8') as f:
+            meta = {f"inat_{r['photo_id']}.jpg": r for r in csv.DictReader(f)}
+    rng, credits = random.Random(11), []
+    for label in ('healthy', 'stressed'):
+        pool = pools.get(('inat_ca_natives', label), [])
+        for k, p in enumerate(rng.sample(pool, min(12, len(pool))), 1):
+            m = meta.get(os.path.basename(p).split('__', 1)[1], {})
+            common = (m.get('common_name') or m.get('species') or 'unknown').replace(' ', '-').replace("'", '')
+            name = f'{label}__{common}__{k}.jpg'
+            Image.open(p).convert('RGB').save(os.path.join(ca, name), quality=90)
+            credits.append(f"{name}: {m.get('attribution', '')} (iNaturalist observation {m.get('observation_id', '?')})")
+    if credits:
+        with open(os.path.join(ca, 'CREDITS.txt'), 'w', encoding='utf-8') as f:
+            f.write('Photos from iNaturalist (CC0 / CC BY / CC BY-NC):\n' + '\n'.join(credits) + '\n')
+        print(f'{len(credits)} California native test photos -> {ca}')
+
 
 if __name__ == '__main__':
     main()

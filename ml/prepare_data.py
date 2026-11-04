@@ -133,6 +133,24 @@ def process_plantdoc(job):
     return out, Counter()
 
 
+INAT = 'inat_ca_natives'
+
+
+def process_inat(job):
+    """California native plants from iNaturalist (see fetch_inaturalist.py); folders are the labels."""
+    folder, tmp = job
+    label, out = os.path.basename(folder), []
+    for f in sorted(glob.glob(os.path.join(folder, '*.jpg'))):
+        path = os.path.join(tmp, f'{INAT}__{os.path.basename(f)}')
+        try:
+            save(Image.open(f), path)
+        except Exception as e:
+            print('  skip', f, e)
+            continue
+        out.append((INAT, label, path))
+    return out, Counter()
+
+
 def main():
     from concurrent.futures import ProcessPoolExecutor
 
@@ -145,13 +163,15 @@ def main():
     pq_jobs = [(name, f, tmp) for name in AGML for f in sorted(glob.glob(os.path.join(RAW, name, '*.parquet')))]
     pd_jobs = [(folder, s, tmp) for s in ('train', 'test')
                for folder in sorted(glob.glob(os.path.join(RAW, 'PlantDoc', s, '*')))]
+    inat_jobs = [(os.path.join(RAW, INAT, lab), tmp) for lab in (H, S) if os.path.isdir(os.path.join(RAW, INAT, lab))]
     with ProcessPoolExecutor(max_workers=min(16, os.cpu_count())) as ex:
-        results = list(ex.map(process_parquet, pq_jobs)) + list(ex.map(process_plantdoc, pd_jobs))
+        results = (list(ex.map(process_parquet, pq_jobs)) + list(ex.map(process_plantdoc, pd_jobs))
+                   + list(ex.map(process_inat, inat_jobs)))
     for out, unk in results:
         unknown.update(unk)
         for source, label, path in out:
             items[(source, label)].append(path)
-    for source in list(AGML) + ['PlantDoc']:
+    for source in list(AGML) + ['PlantDoc', INAT]:
         print(f'{source}: {sum(len(v) for k, v in items.items() if k[0] == source)} images')
 
     if unknown:

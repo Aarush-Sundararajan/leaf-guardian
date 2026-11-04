@@ -26,7 +26,7 @@ from health_model import load_model, score_crops
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('path', help='an image or a folder of images')
-    ap.add_argument('--run', default='health_v1')
+    ap.add_argument('--run', default='health_v2')
     a = ap.parse_args()
 
     paths = [a.path] if os.path.isfile(a.path) else sorted(set(

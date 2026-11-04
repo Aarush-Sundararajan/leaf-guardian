@@ -2,7 +2,7 @@
 Load the trained plant-health model and score images or grid cells with it.
 
     from health_model import load_model, score_grid
-    model, meta = load_model('ml/runs/health_v1/best.pt')
+    model, meta = load_model('ml/runs/health_v2/best.pt')
     scores = score_grid(model, meta, bgr_image, rows=6, cols=6)   # P(healthy) per cell
 
 Scores are the model's probability that a cell shows healthy vegetation (0-1), so

@@ -272,7 +272,7 @@ def main():
     sys.stdout.reconfigure(encoding='utf-8')
     ap = argparse.ArgumentParser()
     ap.add_argument('site', help='stitched composite image, or a folder of row.col.jpg photos')
-    ap.add_argument('--run', default='health_v1', help='trained model run in ml/runs/')
+    ap.add_argument('--run', default='health_v2', help='trained model run in ml/runs/')
     ap.add_argument('--gsd', type=float, default=None,
                     help='ground sample distance of the ORIGINAL image in cm per pixel (for m² areas)')
     ap.add_argument('--out', default=None)

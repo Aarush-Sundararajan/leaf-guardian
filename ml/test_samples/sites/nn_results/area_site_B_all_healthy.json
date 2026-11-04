@@ -1,0 +1,97 @@
+{
+  "site": "site_B_all_healthy",
+  "plants": [
+    {
+      "score": 0.6808993220329285,
+      "tier": "Healthy",
+      "pixels": 651724,
+      "size": "25.5% of site",
+      "location": "middle-left",
+      "center_xy": [
+        270,
+        566
+      ],
+      "id": 1
+    },
+    {
+      "score": 0.6900662779808044,
+      "tier": "Healthy",
+      "pixels": 647944,
+      "size": "25.3% of site",
+      "location": "lower-center",
+      "center_xy": [
+        898,
+        1344
+      ],
+      "id": 2
+    },
+    {
+      "score": 0.7474765777587891,
+      "tier": "Healthy",
+      "pixels": 1158672,
+      "size": "45.3% of site",
+      "location": "center",
+      "center_xy": [
+        1015,
+        590
+      ],
+      "id": 3
+    }
+  ],
+  "problem_areas": [
+    {
+      "score": 0.2016756534576416,
+      "tier": "Action Needed",
+      "pixels": 168227,
+      "size": "6.6% of site",
+      "location": "middle-right",
+      "center_xy": [
+        1392,
+        601
+      ],
+      "priority": 134299.70984578133,
+      "rank": 1
+    },
+    {
+      "score": 0.16072200238704681,
+      "tier": "Critical",
+      "pixels": 138695,
+      "size": "5.4% of site",
+      "location": "lower-left",
+      "center_xy": [
+        191,
+        1423
+      ],
+      "priority": 116403.66187892854,
+      "rank": 2
+    },
+    {
+      "score": 0.3162749111652374,
+      "tier": "Action Needed",
+      "pixels": 59681,
+      "size": "2.3% of site",
+      "location": "middle-left",
+      "center_xy": [
+        253,
+        713
+      ],
+      "priority": 40805.397026747465,
+      "rank": 3
+    },
+    {
+      "score": 0.3259650468826294,
+      "tier": "Action Needed",
+      "pixels": 16143,
+      "size": "0.6% of site",
+      "location": "lower-right",
+      "center_xy": [
+        1498,
+        1496
+      ],
+      "priority": 10880.946248173714,
+      "rank": 4
+    }
+  ],
+  "overall_health": 0.7145575284957886,
+  "model": "convnext_tiny.fb_in22k_ft_in1k"
+}

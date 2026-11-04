@@ -19,7 +19,7 @@ A catalog of **245 public image datasets** relevant to training LEAF Guardian's 
 
 ---
 
-## 1. Used to train LEAF Guardian's first model (11)
+## 1. Used to train LEAF Guardian's model (12)
 
 These were downloaded and merged into one **healthy vs. stressed** training set (see [`ml/README.md`](README.md)).
 
@@ -35,6 +35,7 @@ These were downloaded and merged into one **healthy vs. stressed** training set 
 | ⭐⭐⭐ | [SoyNet leaf health](https://huggingface.co/datasets/Project-AgML/SoyNet_leaf_health_classification) | 3,655 field images, Healthy / Disease | direct |
 | ⭐⭐⭐ | [Grapevine leaf disease (Portugal)](https://huggingface.co/datasets/Project-AgML/grapevine_leaf_disease_portugal) | 5,267 vineyard leaf photos | Healthy → healthy; rest → stressed |
 | ⭐⭐ | [Bean disease (Uganda)](https://huggingface.co/datasets/Project-AgML/bean_disease_uganda) | 1,295 field photos, healthy / leaf spot / rust | healthy → healthy; rest → stressed |
+| ⭐⭐⭐ | [iNaturalist California natives](https://www.inaturalist.org/) (via [API](https://api.inaturalist.org/v1/docs/)) | 10,508 research-grade photos, **798 CA native species**, "Leaves" annotation | Green Leaves → healthy; No Live Leaves → stressed (v2) |
 | ⭐⭐ | [Three-plant leaf disease](https://huggingface.co/datasets/Project-AgML/three_plant_leaf_disease_classification) (raw split) | 3,941 smartphone photos, 3 tree species | Healthy_Leaf → healthy; diseases → stressed; "Citrus" dropped |
 
 ## 2. Key datasets outside the AgML catalog

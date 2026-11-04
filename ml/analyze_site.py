@@ -184,7 +184,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('site', help='stitched composite image, or a folder of row.col.jpg photos')
     ap.add_argument('--grid', type=int, default=None, help='zones per side (default: 3 per photo)')
-    ap.add_argument('--run', default='health_v1', help='trained model run in ml/runs/')
+    ap.add_argument('--run', default='health_v2', help='trained model run in ml/runs/')
     ap.add_argument('--out', default=None, help='output folder (default: <site>/nn_results)')
     a = ap.parse_args()
 

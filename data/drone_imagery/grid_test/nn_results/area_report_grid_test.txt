@@ -1,23 +1,19 @@
 ================================================================
 LEAF GUARDIAN SITE HEALTH REPORT (area mode, neural network)
 Site: grid_test
-Date: 2026-11-03 20:50
+Date: 2026-11-03 21:26
 Plant cover: 39% of the image  |  14 plants / plant patches found
-Overall plant health score: 0.65 / 1.00
+Overall plant health score: 0.87 / 1.00
 ================================================================
 PLANTS BY TIER
   Critical:       0
-  Action Needed:  1
-  Monitor:        4
-  Healthy:        9
+  Action Needed:  0
+  Monitor:        0
+  Healthy:        14
 ================================================================
 WHERE TO FOCUS (problem areas, most urgent first)
-  #1  UPPER-LEFT: Critical (health 0.20), 5.2% of site
-      Action: Immediate intervention required — likely plant loss without action within 48 hours
-  #2  CENTER: Action Needed (health 0.36), 0.9% of site
+  #1  UPPER-LEFT: Action Needed (health 0.36), 0.7% of site
       Action: Prioritize irrigation and inspect for pests or disease within 1 week
-
-  Also keep an eye on 4 plant(s) in the Monitor tier: #2 (upper-left), #3 (middle-left), #4 (center), #5 (upper-center)
 ================================================================
 METHOD
   A neural network trained on healthy vs. stressed vegetation was slid across the image in

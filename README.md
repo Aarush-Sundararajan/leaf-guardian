@@ -327,7 +327,7 @@ It's clipped to [−0.2, 0.6] and rescaled to 0–1, and is less sensitive to li
 
 ### 🧠 Software
 
-> **In progress:** the first model is trained. It reaches 96.9% test accuracy and scores whole stitched sites zone by zone, with focus areas. See **[ml/README.md](ml/README.md)** and the **[245-dataset catalog](ml/DATASETS.md)**.
+> **In progress:** the first model is trained. It reaches 90% accuracy on California native plants, and it finds individual plants and outlines problem areas on whole stitched sites. See **[ml/README.md](ml/README.md)** and the **[245-dataset catalog](ml/DATASETS.md)**.
 
 **Neural-network health classifier.** Replace hand-tuned color thresholds (which break under different lighting, shadows, and species) with a model that *learns* the signs of declining plant health.
 

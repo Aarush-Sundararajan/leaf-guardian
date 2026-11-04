@@ -35,12 +35,22 @@ def get_args():
     p.add_argument('--epochs', type=int, default=10)
     p.add_argument('--lr', type=float, default=1e-4)
     p.add_argument('--workers', type=int, default=8)
-    p.add_argument('--run', default='health_v1')
+    p.add_argument('--run', default='health_v2')
     return p.parse_args()
+
+
+class RandomRot90:
+    """Rotate by 0/90/180/270 degrees. Overhead drone photos have no 'up', so the model
+    should give the same answer whichever way the drone was facing."""
+
+    def __call__(self, img):
+        k = int(torch.randint(4, (1,)))
+        return img.rotate(90 * k, expand=True) if k else img
 
 
 def loaders(img, batch, workers):
     train_tf = transforms.Compose([
+        RandomRot90(),
         # Wide crop range so the model also learns from partial views, like a drone grid cell
         transforms.RandomResizedCrop(img, scale=(0.25, 1.0)),
         transforms.RandomHorizontalFlip(),
