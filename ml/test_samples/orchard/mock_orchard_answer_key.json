@@ -1,0 +1,165 @@
+{
+  "crown_diameter_px": 300,
+  "trees": [
+    {
+      "row": 1,
+      "col": 1,
+      "condition": "healthy",
+      "damaged_side": null,
+      "center_xy": [
+        260,
+        260
+      ]
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "condition": "limb",
+      "damaged_side": "upper-right",
+      "center_xy": [
+        670,
+        260
+      ]
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "condition": "healthy",
+      "damaged_side": null,
+      "center_xy": [
+        1080,
+        260
+      ]
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "condition": "whole",
+      "damaged_side": null,
+      "center_xy": [
+        1490,
+        260
+      ]
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "condition": "healthy",
+      "damaged_side": null,
+      "center_xy": [
+        260,
+        670
+      ]
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "condition": "healthy",
+      "damaged_side": null,
+      "center_xy": [
+        670,
+        670
+      ]
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "condition": "limb",
+      "damaged_side": "left",
+      "center_xy": [
+        1080,
+        670
+      ]
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "condition": "healthy",
+      "damaged_side": null,
+      "center_xy": [
+        1490,
+        670
+      ]
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "condition": "severe",
+      "damaged_side": null,
+      "center_xy": [
+        260,
+        1080
+      ]
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "condition": "limb",
+      "damaged_side": "lower",
+      "center_xy": [
+        670,
+        1080
+      ]
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "condition": "healthy",
+      "damaged_side": null,
+      "center_xy": [
+        1080,
+        1080
+      ]
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "condition": "healthy",
+      "damaged_side": null,
+      "center_xy": [
+        1490,
+        1080
+      ]
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "condition": "healthy",
+      "damaged_side": null,
+      "center_xy": [
+        260,
+        1490
+      ]
+    },
+    {
+      "row": 4,
+      "col": 2,
+      "condition": "whole",
+      "damaged_side": null,
+      "center_xy": [
+        670,
+        1490
+      ]
+    },
+    {
+      "row": 4,
+      "col": 3,
+      "condition": "limb",
+      "damaged_side": "upper-left",
+      "center_xy": [
+        1080,
+        1490
+      ]
+    },
+    {
+      "row": 4,
+      "col": 4,
+      "condition": "severe",
+      "damaged_side": null,
+      "center_xy": [
+        1490,
+        1490
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1106 @@
+{
+  "site": "larch_drone_sample",
+  "mode": "orchard",
+  "model": "convnext_tiny.fb_in22k_ft_in1k",
+  "crown_diameter_px": 148,
+  "counts": {
+    "Healthy": 17,
+    "Limb dieback (Eutypa-like)": 29,
+    "Whole-canopy stress": 29,
+    "Severe decline": 9
+  },
+  "trees": [
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 23.7,
+      "one_sided": 0.56,
+      "damaged_side": null,
+      "health": 0.9626618027687073,
+      "center_xy": [
+        89,
+        134
+      ],
+      "location": "upper-left",
+      "id": 1
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 24.1,
+      "one_sided": 0.63,
+      "damaged_side": null,
+      "health": 0.8742666840553284,
+      "center_xy": [
+        112,
+        44
+      ],
+      "location": "upper-left",
+      "id": 2
+    },
+    {
+      "status": "Severe decline",
+      "dieback_pct": 75.8,
+      "one_sided": 0.47,
+      "damaged_side": null,
+      "health": 0.8139268755912781,
+      "center_xy": [
+        238,
+        29
+      ],
+      "location": "upper-left",
+      "id": 3
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 38.3,
+      "one_sided": 0.87,
+      "damaged_side": "upper-left",
+      "health": 0.97831791639328,
+      "center_xy": [
+        321,
+        73
+      ],
+      "location": "upper-left",
+      "id": 4
+    },
+    {
+      "status": "Severe decline",
+      "dieback_pct": 82.4,
+      "one_sided": 0.45,
+      "damaged_side": null,
+      "health": 0.9715951681137085,
+      "center_xy": [
+        396,
+        49
+      ],
+      "location": "upper-left",
+      "id": 5
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 5.4,
+      "one_sided": 0.85,
+      "damaged_side": "upper-left",
+      "health": 0.9641412496566772,
+      "center_xy": [
+        461,
+        116
+      ],
+      "location": "upper-left",
+      "id": 6
+    },
+    {
+      "status": "Severe decline",
+      "dieback_pct": 61.9,
+      "one_sided": 0.63,
+      "damaged_side": null,
+      "health": 0.9568888545036316,
+      "center_xy": [
+        532,
+        71
+      ],
+      "location": "upper-center",
+      "id": 7
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 48.1,
+      "one_sided": 0.82,
+      "damaged_side": "lower-right",
+      "health": 0.9609020352363586,
+      "center_xy": [
+        566,
+        17
+      ],
+      "location": "upper-center",
+      "id": 8
+    },
+    {
+      "status": "Severe decline",
+      "dieback_pct": 85.0,
+      "one_sided": 0.51,
+      "damaged_side": null,
+      "health": 0.9757105708122253,
+      "center_xy": [
+        611,
+        109
+      ],
+      "location": "upper-center",
+      "id": 9
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 53.7,
+      "one_sided": 0.54,
+      "damaged_side": null,
+      "health": 0.9429106116294861,
+      "center_xy": [
+        711,
+        67
+      ],
+      "location": "upper-center",
+      "id": 10
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 50.4,
+      "one_sided": 0.46,
+      "damaged_side": null,
+      "health": 0.9400281310081482,
+      "center_xy": [
+        846,
+        79
+      ],
+      "location": "upper-center",
+      "id": 11
+    },
+    {
+      "status": "Severe decline",
+      "dieback_pct": 65.6,
+      "one_sided": 0.53,
+      "damaged_side": null,
+      "health": 0.905572772026062,
+      "center_xy": [
+        1006,
+        80
+      ],
+      "location": "upper-right",
+      "id": 12
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 30.0,
+      "one_sided": 0.86,
+      "damaged_side": "right",
+      "health": 0.954923152923584,
+      "center_xy": [
+        1154,
+        66
+      ],
+      "location": "upper-right",
+      "id": 13
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 14.8,
+      "one_sided": 0.69,
+      "damaged_side": "right",
+      "health": 0.9629243016242981,
+      "center_xy": [
+        239,
+        276
+      ],
+      "location": "upper-left",
+      "id": 14
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 37.6,
+      "one_sided": 0.63,
+      "damaged_side": null,
+      "health": 0.9742751717567444,
+      "center_xy": [
+        288,
+        160
+      ],
+      "location": "upper-left",
+      "id": 15
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 7.0,
+      "one_sided": 0.91,
+      "damaged_side": "upper-left",
+      "health": 0.9412155151367188,
+      "center_xy": [
+        422,
+        249
+      ],
+      "location": "upper-left",
+      "id": 16
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 51.2,
+      "one_sided": 0.46,
+      "damaged_side": null,
+      "health": 0.9807780385017395,
+      "center_xy": [
+        539,
+        266
+      ],
+      "location": "upper-center",
+      "id": 17
+    },
+    {
+      "status": "Severe decline",
+      "dieback_pct": 71.7,
+      "one_sided": 0.49,
+      "damaged_side": null,
+      "health": 0.9756996631622314,
+      "center_xy": [
+        592,
+        191
+      ],
+      "location": "upper-center",
+      "id": 18
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 57.3,
+      "one_sided": 0.65,
+      "damaged_side": null,
+      "health": 0.9838285446166992,
+      "center_xy": [
+        709,
+        237
+      ],
+      "location": "upper-center",
+      "id": 19
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 51.0,
+      "one_sided": 0.44,
+      "damaged_side": null,
+      "health": 0.9678347110748291,
+      "center_xy": [
+        755,
+        170
+      ],
+      "location": "upper-center",
+      "id": 20
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 54.5,
+      "one_sided": 0.57,
+      "damaged_side": null,
+      "health": 0.8943697810173035,
+      "center_xy": [
+        885,
+        210
+      ],
+      "location": "upper-center",
+      "id": 21
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 6.7,
+      "one_sided": 0.92,
+      "damaged_side": "left",
+      "health": 0.9227813482284546,
+      "center_xy": [
+        1029,
+        204
+      ],
+      "location": "upper-right",
+      "id": 22
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 14.8,
+      "one_sided": 0.94,
+      "damaged_side": "lower-right",
+      "health": 0.9518279433250427,
+      "center_xy": [
+        1033,
+        270
+      ],
+      "location": "upper-right",
+      "id": 23
+    },
+    {
+      "status": "Healthy",
+      "dieback_pct": 4.0,
+      "one_sided": 0.83,
+      "damaged_side": null,
+      "health": 0.932942807674408,
+      "center_xy": [
+        1137,
+        156
+      ],
+      "location": "upper-right",
+      "id": 24
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 38.8,
+      "one_sided": 0.65,
+      "damaged_side": "right",
+      "health": 0.9496304392814636,
+      "center_xy": [
+        1213,
+        212
+      ],
+      "location": "upper-right",
+      "id": 25
+    },
+    {
+      "status": "Severe decline",
+      "dieback_pct": 69.8,
+      "one_sided": 0.54,
+      "damaged_side": null,
+      "health": 0.9254733324050903,
+      "center_xy": [
+        1334,
+        271
+      ],
+      "location": "upper-right",
+      "id": 26
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 39.0,
+      "one_sided": 0.63,
+      "damaged_side": null,
+      "health": 0.9731953144073486,
+      "center_xy": [
+        349,
+        348
+      ],
+      "location": "upper-left",
+      "id": 27
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 52.7,
+      "one_sided": 0.51,
+      "damaged_side": null,
+      "health": 0.9745097160339355,
+      "center_xy": [
+        528,
+        379
+      ],
+      "location": "upper-center",
+      "id": 28
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 7.2,
+      "one_sided": 0.99,
+      "damaged_side": "lower-right",
+      "health": 0.9663728475570679,
+      "center_xy": [
+        665,
+        391
+      ],
+      "location": "upper-center",
+      "id": 29
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 46.7,
+      "one_sided": 0.71,
+      "damaged_side": "upper-right",
+      "health": 0.9723415374755859,
+      "center_xy": [
+        738,
+        308
+      ],
+      "location": "upper-center",
+      "id": 30
+    },
+    {
+      "status": "Severe decline",
+      "dieback_pct": 61.2,
+      "one_sided": 0.51,
+      "damaged_side": null,
+      "health": 0.9737439155578613,
+      "center_xy": [
+        843,
+        342
+      ],
+      "location": "upper-center",
+      "id": 31
+    },
+    {
+      "status": "Severe decline",
+      "dieback_pct": 70.1,
+      "one_sided": 0.52,
+      "damaged_side": null,
+      "health": 0.9770981669425964,
+      "center_xy": [
+        859,
+        414
+      ],
+      "location": "upper-center",
+      "id": 32
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 26.9,
+      "one_sided": 0.6,
+      "damaged_side": null,
+      "health": 0.9774707555770874,
+      "center_xy": [
+        959,
+        375
+      ],
+      "location": "upper-center",
+      "id": 33
+    },
+    {
+      "status": "Healthy",
+      "dieback_pct": 2.6,
+      "one_sided": 0.8,
+      "damaged_side": null,
+      "health": 0.9838151931762695,
+      "center_xy": [
+        1077,
+        387
+      ],
+      "location": "upper-right",
+      "id": 34
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 8.7,
+      "one_sided": 1.0,
+      "damaged_side": "upper",
+      "health": 0.9664351344108582,
+      "center_xy": [
+        1176,
+        443
+      ],
+      "location": "upper-right",
+      "id": 35
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 18.1,
+      "one_sided": 0.68,
+      "damaged_side": "right",
+      "health": 0.9820730090141296,
+      "center_xy": [
+        1210,
+        330
+      ],
+      "location": "upper-right",
+      "id": 36
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 29.4,
+      "one_sided": 0.49,
+      "damaged_side": null,
+      "health": 0.9552600383758545,
+      "center_xy": [
+        1409,
+        392
+      ],
+      "location": "upper-right",
+      "id": 37
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 7.4,
+      "one_sided": 0.89,
+      "damaged_side": "lower-right",
+      "health": 0.9654729962348938,
+      "center_xy": [
+        599,
+        511
+      ],
+      "location": "center",
+      "id": 38
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 21.1,
+      "one_sided": 0.95,
+      "damaged_side": "upper-left",
+      "health": 0.9768325686454773,
+      "center_xy": [
+        771,
+        453
+      ],
+      "location": "upper-center",
+      "id": 39
+    },
+    {
+      "status": "Healthy",
+      "dieback_pct": 4.5,
+      "one_sided": 0.98,
+      "damaged_side": null,
+      "health": 0.9760303497314453,
+      "center_xy": [
+        806,
+        565
+      ],
+      "location": "center",
+      "id": 40
+    },
+    {
+      "status": "Healthy",
+      "dieback_pct": 3.3,
+      "one_sided": 1.0,
+      "damaged_side": null,
+      "health": 0.9697917103767395,
+      "center_xy": [
+        1004,
+        539
+      ],
+      "location": "middle-right",
+      "id": 41
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 25.5,
+      "one_sided": 0.73,
+      "damaged_side": "right",
+      "health": 0.9225486516952515,
+      "center_xy": [
+        1283,
+        446
+      ],
+      "location": "upper-right",
+      "id": 42
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 39.8,
+      "one_sided": 0.52,
+      "damaged_side": null,
+      "health": 0.9625061750411987,
+      "center_xy": [
+        1368,
+        496
+      ],
+      "location": "upper-right",
+      "id": 43
+    },
+    {
+      "status": "Healthy",
+      "dieback_pct": 2.7,
+      "one_sided": 1.0,
+      "damaged_side": null,
+      "health": 0.943314790725708,
+      "center_xy": [
+        357,
+        618
+      ],
+      "location": "middle-left",
+      "id": 44
+    },
+    {
+      "status": "Healthy",
+      "dieback_pct": 0.0,
+      "one_sided": 0.0,
+      "damaged_side": null,
+      "health": 0.9451209902763367,
+      "center_xy": [
+        410,
+        722
+      ],
+      "location": "middle-left",
+      "id": 45
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 14.5,
+      "one_sided": 0.75,
+      "damaged_side": "lower-left",
+      "health": 0.9764817953109741,
+      "center_xy": [
+        691,
+        705
+      ],
+      "location": "center",
+      "id": 46
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 18.1,
+      "one_sided": 0.46,
+      "damaged_side": null,
+      "health": 0.9708560705184937,
+      "center_xy": [
+        891,
+        686
+      ],
+      "location": "center",
+      "id": 47
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 9.1,
+      "one_sided": 0.93,
+      "damaged_side": "upper-left",
+      "health": 0.9817039966583252,
+      "center_xy": [
+        1065,
+        729
+      ],
+      "location": "middle-right",
+      "id": 48
+    },
+    {
+      "status": "Healthy",
+      "dieback_pct": 2.3,
+      "one_sided": 1.0,
+      "damaged_side": null,
+      "health": 0.9690622687339783,
+      "center_xy": [
+        1118,
+        629
+      ],
+      "location": "middle-right",
+      "id": 49
+    },
+    {
+      "status": "Healthy",
+      "dieback_pct": 0.0,
+      "one_sided": 0.0,
+      "damaged_side": null,
+      "health": 0.9657251238822937,
+      "center_xy": [
+        1234,
+        652
+      ],
+      "location": "middle-right",
+      "id": 50
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 5.9,
+      "one_sided": 0.7,
+      "damaged_side": "upper-right",
+      "health": 0.9418209195137024,
+      "center_xy": [
+        1348,
+        649
+      ],
+      "location": "middle-right",
+      "id": 51
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 30.1,
+      "one_sided": 0.76,
+      "damaged_side": "lower-left",
+      "health": 0.9468591809272766,
+      "center_xy": [
+        116,
+        835
+      ],
+      "location": "middle-left",
+      "id": 52
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 24.1,
+      "one_sided": 0.61,
+      "damaged_side": null,
+      "health": 0.9726957678794861,
+      "center_xy": [
+        731,
+        829
+      ],
+      "location": "center",
+      "id": 53
+    },
+    {
+      "status": "Healthy",
+      "dieback_pct": 0.2,
+      "one_sided": 1.0,
+      "damaged_side": null,
+      "health": 0.9114906787872314,
+      "center_xy": [
+        927,
+        882
+      ],
+      "location": "center",
+      "id": 54
+    },
+    {
+      "status": "Healthy",
+      "dieback_pct": 0.8,
+      "one_sided": 0.79,
+      "damaged_side": null,
+      "health": 0.9437968134880066,
+      "center_xy": [
+        1061,
+        823
+      ],
+      "location": "middle-right",
+      "id": 55
+    },
+    {
+      "status": "Healthy",
+      "dieback_pct": 2.0,
+      "one_sided": 0.97,
+      "damaged_side": null,
+      "health": 0.9119684100151062,
+      "center_xy": [
+        1346,
+        747
+      ],
+      "location": "middle-right",
+      "id": 56
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 40.8,
+      "one_sided": 0.6,
+      "damaged_side": null,
+      "health": 0.9701600670814514,
+      "center_xy": [
+        1352,
+        819
+      ],
+      "location": "middle-right",
+      "id": 57
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 19.6,
+      "one_sided": 0.72,
+      "damaged_side": "upper-left",
+      "health": 0.965551495552063,
+      "center_xy": [
+        176,
+        1003
+      ],
+      "location": "lower-left",
+      "id": 58
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 31.2,
+      "one_sided": 0.62,
+      "damaged_side": null,
+      "health": 0.9747727513313293,
+      "center_xy": [
+        329,
+        950
+      ],
+      "location": "middle-left",
+      "id": 59
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 7.9,
+      "one_sided": 0.85,
+      "damaged_side": "upper-left",
+      "health": 0.9502278566360474,
+      "center_xy": [
+        569,
+        956
+      ],
+      "location": "center",
+      "id": 60
+    },
+    {
+      "status": "Healthy",
+      "dieback_pct": 0.6,
+      "one_sided": 0.65,
+      "damaged_side": null,
+      "health": 0.9619522094726562,
+      "center_xy": [
+        749,
+        999
+      ],
+      "location": "center",
+      "id": 61
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 6.1,
+      "one_sided": 0.58,
+      "damaged_side": null,
+      "health": 0.946966826915741,
+      "center_xy": [
+        1134,
+        997
+      ],
+      "location": "middle-right",
+      "id": 62
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 57.3,
+      "one_sided": 0.54,
+      "damaged_side": null,
+      "health": 0.9911341071128845,
+      "center_xy": [
+        1293,
+        893
+      ],
+      "location": "middle-right",
+      "id": 63
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 26.0,
+      "one_sided": 0.67,
+      "damaged_side": "lower-right",
+      "health": 0.9857504963874817,
+      "center_xy": [
+        1332,
+        972
+      ],
+      "location": "middle-right",
+      "id": 64
+    },
+    {
+      "status": "Healthy",
+      "dieback_pct": 1.4,
+      "one_sided": 0.92,
+      "damaged_side": null,
+      "health": 0.9120707511901855,
+      "center_xy": [
+        778,
+        1128
+      ],
+      "location": "lower-center",
+      "id": 65
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 37.1,
+      "one_sided": 0.48,
+      "damaged_side": null,
+      "health": 0.9828002452850342,
+      "center_xy": [
+        917,
+        1098
+      ],
+      "location": "lower-center",
+      "id": 66
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 46.8,
+      "one_sided": 0.67,
+      "damaged_side": "upper-left",
+      "health": 0.9720392823219299,
+      "center_xy": [
+        1011,
+        1129
+      ],
+      "location": "lower-right",
+      "id": 67
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 6.5,
+      "one_sided": 0.9,
+      "damaged_side": "left",
+      "health": 0.9833911657333374,
+      "center_xy": [
+        1026,
+        1042
+      ],
+      "location": "lower-right",
+      "id": 68
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 11.1,
+      "one_sided": 0.84,
+      "damaged_side": "upper-right",
+      "health": 0.9619845747947693,
+      "center_xy": [
+        1242,
+        1096
+      ],
+      "location": "lower-right",
+      "id": 69
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 55.8,
+      "one_sided": 0.55,
+      "damaged_side": null,
+      "health": 0.9742380380630493,
+      "center_xy": [
+        1334,
+        1096
+      ],
+      "location": "lower-right",
+      "id": 70
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 45.1,
+      "one_sided": 0.71,
+      "damaged_side": "lower",
+      "health": 0.9680675268173218,
+      "center_xy": [
+        1446,
+        1055
+      ],
+      "location": "lower-right",
+      "id": 71
+    },
+    {
+      "status": "Healthy",
+      "dieback_pct": 1.0,
+      "one_sided": 1.0,
+      "damaged_side": null,
+      "health": 0.9180973172187805,
+      "center_xy": [
+        312,
+        1294
+      ],
+      "location": "lower-left",
+      "id": 72
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 5.0,
+      "one_sided": 1.0,
+      "damaged_side": "lower-left",
+      "health": 0.9163534641265869,
+      "center_xy": [
+        635,
+        1302
+      ],
+      "location": "lower-center",
+      "id": 73
+    },
+    {
+      "status": "Healthy",
+      "dieback_pct": 4.8,
+      "one_sided": 0.99,
+      "damaged_side": null,
+      "health": 0.9313947558403015,
+      "center_xy": [
+        693,
+        1190
+      ],
+      "location": "lower-center",
+      "id": 74
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 49.8,
+      "one_sided": 0.49,
+      "damaged_side": null,
+      "health": 0.9418208003044128,
+      "center_xy": [
+        787,
+        1296
+      ],
+      "location": "lower-center",
+      "id": 75
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 50.8,
+      "one_sided": 0.5,
+      "damaged_side": null,
+      "health": 0.9467604756355286,
+      "center_xy": [
+        871,
+        1190
+      ],
+      "location": "lower-center",
+      "id": 76
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 48.2,
+      "one_sided": 0.64,
+      "damaged_side": null,
+      "health": 0.9548123478889465,
+      "center_xy": [
+        926,
+        1304
+      ],
+      "location": "lower-center",
+      "id": 77
+    },
+    {
+      "status": "Limb dieback (Eutypa-like)",
+      "dieback_pct": 36.6,
+      "one_sided": 0.72,
+      "damaged_side": "left",
+      "health": 0.9439496397972107,
+      "center_xy": [
+        1040,
+        1270
+      ],
+      "location": "lower-right",
+      "id": 78
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 19.1,
+      "one_sided": 0.62,
+      "damaged_side": null,
+      "health": 0.8942112922668457,
+      "center_xy": [
+        1138,
+        1188
+      ],
+      "location": "lower-right",
+      "id": 79
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 28.2,
+      "one_sided": 0.44,
+      "damaged_side": null,
+      "health": 0.9607598781585693,
+      "center_xy": [
+        1414,
+        1302
+      ],
+      "location": "lower-right",
+      "id": 80
+    },
+    {
+      "status": "Healthy",
+      "dieback_pct": 3.0,
+      "one_sided": 0.59,
+      "damaged_side": null,
+      "health": 0.9349257349967957,
+      "center_xy": [
+        585,
+        1448
+      ],
+      "location": "lower-center",
+      "id": 81
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 25.1,
+      "one_sided": 0.58,
+      "damaged_side": null,
+      "health": 0.9645482301712036,
+      "center_xy": [
+        698,
+        1407
+      ],
+      "location": "lower-center",
+      "id": 82
+    },
+    {
+      "status": "Whole-canopy stress",
+      "dieback_pct": 47.7,
+      "one_sided": 0.49,
+      "damaged_side": null,
+      "health": 0.9855411648750305,
+      "center_xy": [
+        899,
+        1421
+      ],
+      "location": "lower-center",
+      "id": 83
+    },
+    {
+      "status": "Healthy",
+      "dieback_pct": 0.4,
+      "one_sided": 1.0,
+      "damaged_side": null,
+      "health": 0.9253144860267639,
+      "center_xy": [
+        1172,
+        1364
+      ],
+      "location": "lower-right",
+      "id": 84
+    }
+  ]
+}

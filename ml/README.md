@@ -72,12 +72,94 @@ A local web app for testing the model on any image. Upload a drone photo or a st
 .venv/Scripts/python ml/app.py                 # then open http://127.0.0.1:7860
 ```
 
-- **What kind of image?** Choose *Site / drone survey* (many plants; the default) or *Close-up* (one plant fills the photo). The model looks through windows sized relative to the image, so this matters. A healthy close-up scored 0.39 with site-sized windows but 0.86 in close-up mode.
+- **What are you checking?** Pick one of four modes:
+  - *Site / drone survey:* many plants; the default.
+  - *Close-up:* one plant fills the photo.
+  - *Orchard trees:* per-tree dieback.
+  - *Cover crop:* termination timing. Accepts several photos of the same plot from different dates.
+
+  The model looks through windows sized relative to the image, so the right mode matters. A healthy close-up scored 0.39 with site-sized windows but 0.86 in close-up mode.
 - **Drone resolution (optional):** cm per pixel. When set, problem areas are reported in **m²**.
 - Images under 1,000 px get a warning: the model needs leaf-level detail, so tiny images are less reliable.
 - The model loads once onto the GPU. Each analysis takes about 2–4 s.
 
 <p align="center"><img src="figures/site_analyzer_app.jpg" width="85%" alt="Site Analyzer app"></p>
+
+## For CA LEAF: orchard dieback and cover-crop timing
+
+In November 2026, CA LEAF members described two real needs:
+1. Their **~40 apricot trees** have **Eutypa dieback** in the treetops.
+2. Their **cover crops** (cereal grains and brassicas) need to be **terminated** (chopped down) once they reach a certain height and start drying out.
+
+Two new modes address these.
+
+### Orchard mode: per-tree dieback screening (`analyze_orchard.py`)
+
+**What Eutypa looks like from above.** Eutypa dieback kills **one limb at a time**. In late spring or summer the branch wilts suddenly, and its **brown, curled leaves stay attached**, often into the next winter ([UC IPM](https://ipm.ucanr.edu/PMG/GARDEN/FRUIT/DISEASE/eutypadieback.html)). From the air, that shows up as a dead *wedge* inside an otherwise green crown.
+
+**How it works:**
+1. **Find each tree crown.** Plant pixels are separated by the shadow gaps between crowns, and the crown size is estimated automatically, or set from the drone resolution plus the crown diameter in meters.
+2. **Measure dead foliage.** Within each crown, dead or stressed foliage = neural-network stress (crown-sized windows) OR dead-leaf color.
+3. **Exclude soil.** Dry soil is the same tan as dead leaves, so the tool **learns each site's soil color** from open ground and never counts soil as dead leaves.
+4. **Classify the damage pattern** by where the damage sits in the crown:
+
+| Pattern | Status | Suggested action |
+|:--|:--|:--|
+| < 5% of crown | Healthy | — |
+| Damage concentrated in one side (≥ 65% of it within a 135° wedge) | **Limb dieback (Eutypa-like)** | Inspect that limb for cankers at old pruning wounds and amber gum; if confirmed, prune ≥ 1 ft below the canker in dry summer weather |
+| Damage spread evenly | Whole-canopy stress | Check irrigation and soil moisture first, then nutrients and roots |
+| ≥ 60% of crown | Severe decline | Inspect trunk and roots; consider replacement |
+
+It also reports **which side** of the crown is affected, so a crew knows which limb to check.
+
+**This is screening, not diagnosis.** No public labeled Eutypa image dataset exists, so there is no Eutypa-specific classifier. *Botryosphaeria* causes similar dieback, so confirm flagged trees in the field or with a lab.
+
+**Testing:**
+
+| Test | Result |
+|:--|:--|
+| **Mock orchard**: 16 crowns cut from real overhead canopy photos on dry soil, with known conditions (`make_mock_orchard.py`) | **16 / 16 trees classified correctly**; **damaged side correct for all 4 limb-dieback trees**; measured dieback ~31% vs. true ~30%. Two crowns were split in two (18 trees counted) |
+| **Real drone imagery with per-tree labels**: larch casebearer damage, Sweden (`eval_larch.py`) | **Damage scoring works:** across 2,959 labeled crowns in 60 held-out images, the measured damaged share of the crown is 6% healthy / 21% light damage / 54% heavy damage. **AUC 0.97** for healthy vs. heavily damaged (0.85 light vs. heavy). **Automatic crown finding is weak in dense forest:** 49% of labeled crowns found, with the size estimate off ~1.3× on median. Give `--gsd` and `--crown-m` there |
+
+Dense forest is harder than an orchard, where trees have open ground between them. For LEAF's apricot grove, enter the drone resolution and a typical crown diameter (about 4–6 m for mature apricots) to make tree separation reliable.
+
+<p align="center">
+  <img src="figures/mock_orchard_input.jpg" width="38%" alt="Mock orchard input">
+  <img src="figures/mock_orchard_map.jpg" width="38%" alt="Orchard mode output">
+  <br><sub>Mock orchard test. Left: input (4 trees with one dead limb, 2 with all-over stress, 2 mostly dead). Right: orchard mode output. Red tint = dead or stressed foliage; outline color = status.</sub>
+</p>
+
+**Best survey timing:**
+- **Summer:** dead leaves contrast with green foliage.
+- **Winter:** Eutypa-killed limbs keep their dry leaves after healthy limbs have dropped theirs.
+
+### Cover crop mode: when to terminate (`cover_crop.py`)
+
+Cover crops are usually terminated at a growth stage, before they set seed and while they still hold water and nutrients:
+- **cereals:** around boot to heading (about 18–24 in for rye)
+- **brassicas:** at first flowering
+
+For each overhead photo of the plot, cover crop mode measures:
+- **green cover**
+- **greenness** (VARI), which falls as plants mature and dry
+- **flowering**: yellow (mustard, canola) and white (radish) flowers
+- **straw / drying**: seed heads and senescence
+
+With **several dated flights** (dates are read from the photos or filenames), it also tracks the trend and recommends one of:
+- **keep growing**
+- **schedule termination in 1–2 weeks** (growth has slowed, or greenness is past its peak)
+- **terminate now** (flowering has started, or cereals are heading and drying)
+
+| Test on real photos labeled by iNaturalist volunteers (`eval_cover_crop.py`) | Detected | False alarms | AUC |
+|:--|:--|:--|:--|
+| Brassica **flowering** (black mustard, shortpod mustard, wild radish; 40 + 40) | 62% | 10% | 0.86 |
+| Cereal **drying** (wild / cultivated oats; 22 dried + 14 green) | 73% | 43% | 0.73 |
+
+The oat false alarms mostly come from dry grass in the *background* of ground-level photos. Overhead plot photos should do better, but this is untested until there is real plot imagery. The trend logic was checked on synthetic flight sequences (still growing / growth slowed / past peak / flowering).
+
+**Height can't be measured from one overhead photo.** To track height, either:
+- fly overlapping photos and build a 3D canopy height model (e.g. [OpenDroneMap](https://www.opendronemap.org/); researchers used this kind of point cloud to spot Eutypa in vineyards, [Ouyang et al. 2021](https://oeno-one.eu/article/view/3078)), or
+- photograph a marked height pole in the plot.
 
 ## How it works
 
@@ -163,6 +245,8 @@ py -m venv .venv
 .venv/Scripts/python ml/analyze_areas.py data/drone_imagery/grid_test
 .venv/Scripts/python ml/analyze_areas.py path/to/composite.jpg --gsd 0.5   # 0.5 cm/pixel -> areas in m²
 .venv/Scripts/python ml/analyze_areas.py path/to/closeup.jpg --closeup      # one plant fills the photo
+.venv/Scripts/python ml/analyze_orchard.py path/to/orchard.jpg --gsd 2 --crown-m 4   # apricot orchard
+.venv/Scripts/python ml/cover_crop.py path/to/plot_flights/ --crop mix          # several dated photos
 .venv/Scripts/python ml/analyze_site.py data/drone_imagery/grid_test
 .venv/Scripts/python ml/analyze_site.py path/to/composite.png --grid 8
 
@@ -179,6 +263,9 @@ py -m venv .venv
 | `evaluate.py` | Test-set accuracy, ROC-AUC, confusion matrix, per-source accuracy |
 | `health_model.py` | Load the model; score a list of crops or a whole image grid |
 | `app.py` | **Site Analyzer web app: upload an image, get the full analysis in the browser** |
+| `analyze_orchard.py` | **Orchard mode: per-tree dieback screening (Eutypa-like limb dieback vs. whole-canopy stress)** |
+| `cover_crop.py` | **Cover crop mode: green cover, greenness, flowering, drying, and termination timing across flights** |
+| `eval_larch.py`, `make_mock_orchard.py`, `eval_cover_crop.py` | Tests for orchard and cover crop modes |
 | `analyze_areas.py` | **Full-site analysis by area: health heatmap, individual plants, ranked problem areas** |
 | `analyze_site.py` | Full-site analysis on a fixed grid: zone scores, tiers, focus areas |
 | `compare_on_site_photos.py` | Side-by-side: neural network vs. rule-based scorer on our photos |

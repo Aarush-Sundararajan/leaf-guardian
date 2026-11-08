@@ -73,7 +73,7 @@ def vegetation_fraction(bgr, rows, cols):
     hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
     h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
     green = (h >= 33) & (h <= 85) & (s > 30)
-    yellow_brown = (h >= 10) & (h < 33) & (s > 90)
+    yellow_brown = (h >= 20) & (h < 33) & (s > 120) & (v > 110)   # bright yellowing leaves, not tan soil
     veg = (green | yellow_brown) & (v > 30)
     H, W = veg.shape
     ch, cw = H // rows, W // cols

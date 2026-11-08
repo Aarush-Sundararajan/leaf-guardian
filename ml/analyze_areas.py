@@ -101,7 +101,8 @@ def vegetation_mask(bgr):
     """Pixel-level plant mask (same color rule as health_model.vegetation_fraction), cleaned up."""
     hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
     h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
-    veg = (((h >= 33) & (h <= 85) & (s > 30)) | ((h >= 10) & (h < 33) & (s > 90))) & (v > 30)
+    # yellow counts only when bright and strongly saturated (yellowing leaves); dry tan soil is H~19, S~95
+    veg = (((h >= 33) & (h <= 85) & (s > 30)) | ((h >= 20) & (h < 33) & (s > 120) & (v > 110))) & (v > 30)
     veg = veg.astype(np.uint8) * 255
     k = max(3, int(min(bgr.shape[:2]) / 150)) | 1
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))

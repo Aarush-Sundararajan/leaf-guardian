@@ -1,0 +1,156 @@
+================================================================
+LEAF GUARDIAN ORCHARD REPORT (per-tree dieback screening)
+Site: larch_drone_sample
+Date: 2026-11-07 17:56
+Trees found: 84   |   crown diameter ~148 px (estimated automatically; give --gsd and --crown-m for better tree separation)
+================================================================
+SUMMARY
+  Healthy:                     17
+  Limb dieback (Eutypa-like):  29
+  Whole-canopy stress:         29
+  Severe decline:              9
+================================================================
+TREES TO INSPECT (worst first)
+  Tree #9 (upper-center): Severe decline - 85% of crown
+      Action: Most of the crown is dead or dying: inspect the trunk and roots; consider removal or replacement.
+  Tree #5 (upper-left): Severe decline - 82% of crown
+      Action: Most of the crown is dead or dying: inspect the trunk and roots; consider removal or replacement.
+  Tree #3 (upper-left): Severe decline - 76% of crown
+      Action: Most of the crown is dead or dying: inspect the trunk and roots; consider removal or replacement.
+  Tree #18 (upper-center): Severe decline - 72% of crown
+      Action: Most of the crown is dead or dying: inspect the trunk and roots; consider removal or replacement.
+  Tree #32 (upper-center): Severe decline - 70% of crown
+      Action: Most of the crown is dead or dying: inspect the trunk and roots; consider removal or replacement.
+  Tree #26 (upper-right): Severe decline - 70% of crown
+      Action: Most of the crown is dead or dying: inspect the trunk and roots; consider removal or replacement.
+  Tree #12 (upper-right): Severe decline - 66% of crown
+      Action: Most of the crown is dead or dying: inspect the trunk and roots; consider removal or replacement.
+  Tree #7 (upper-center): Severe decline - 62% of crown
+      Action: Most of the crown is dead or dying: inspect the trunk and roots; consider removal or replacement.
+  Tree #31 (upper-center): Severe decline - 61% of crown
+      Action: Most of the crown is dead or dying: inspect the trunk and roots; consider removal or replacement.
+  Tree #19 (upper-center): Whole-canopy stress - 57% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #63 (middle-right): Whole-canopy stress - 57% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #70 (lower-right): Whole-canopy stress - 56% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #21 (upper-center): Whole-canopy stress - 54% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #10 (upper-center): Whole-canopy stress - 54% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #28 (upper-center): Whole-canopy stress - 53% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #17 (upper-center): Whole-canopy stress - 51% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #20 (upper-center): Whole-canopy stress - 51% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #76 (lower-center): Whole-canopy stress - 51% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #11 (upper-center): Whole-canopy stress - 50% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #75 (lower-center): Whole-canopy stress - 50% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #77 (lower-center): Whole-canopy stress - 48% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #8 (upper-center): Limb dieback (Eutypa-like) - 48% of crown, damage on the lower-right side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #83 (lower-center): Whole-canopy stress - 48% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #67 (lower-right): Limb dieback (Eutypa-like) - 47% of crown, damage on the upper-left side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #30 (upper-center): Limb dieback (Eutypa-like) - 47% of crown, damage on the upper-right side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #71 (lower-right): Limb dieback (Eutypa-like) - 45% of crown, damage on the lower side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #57 (middle-right): Whole-canopy stress - 41% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #43 (upper-right): Whole-canopy stress - 40% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #27 (upper-left): Whole-canopy stress - 39% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #25 (upper-right): Limb dieback (Eutypa-like) - 39% of crown, damage on the right side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #4 (upper-left): Limb dieback (Eutypa-like) - 38% of crown, damage on the upper-left side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #15 (upper-left): Whole-canopy stress - 38% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #66 (lower-center): Whole-canopy stress - 37% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #78 (lower-right): Limb dieback (Eutypa-like) - 37% of crown, damage on the left side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #59 (middle-left): Whole-canopy stress - 31% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #52 (middle-left): Limb dieback (Eutypa-like) - 30% of crown, damage on the lower-left side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #13 (upper-right): Limb dieback (Eutypa-like) - 30% of crown, damage on the right side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #37 (upper-right): Whole-canopy stress - 29% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #80 (lower-right): Whole-canopy stress - 28% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #33 (upper-center): Whole-canopy stress - 27% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #64 (middle-right): Limb dieback (Eutypa-like) - 26% of crown, damage on the lower-right side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #42 (upper-right): Limb dieback (Eutypa-like) - 26% of crown, damage on the right side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #82 (lower-center): Whole-canopy stress - 25% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #2 (upper-left): Whole-canopy stress - 24% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #53 (center): Whole-canopy stress - 24% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #1 (upper-left): Whole-canopy stress - 24% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #39 (upper-center): Limb dieback (Eutypa-like) - 21% of crown, damage on the upper-left side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #58 (lower-left): Limb dieback (Eutypa-like) - 20% of crown, damage on the upper-left side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #79 (lower-right): Whole-canopy stress - 19% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #36 (upper-right): Limb dieback (Eutypa-like) - 18% of crown, damage on the right side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #47 (center): Whole-canopy stress - 18% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #14 (upper-left): Limb dieback (Eutypa-like) - 15% of crown, damage on the right side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #23 (upper-right): Limb dieback (Eutypa-like) - 15% of crown, damage on the lower-right side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #46 (center): Limb dieback (Eutypa-like) - 14% of crown, damage on the lower-left side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #69 (lower-right): Limb dieback (Eutypa-like) - 11% of crown, damage on the upper-right side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #48 (middle-right): Limb dieback (Eutypa-like) - 9% of crown, damage on the upper-left side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #35 (upper-right): Limb dieback (Eutypa-like) - 9% of crown, damage on the upper side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #60 (center): Limb dieback (Eutypa-like) - 8% of crown, damage on the upper-left side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #38 (center): Limb dieback (Eutypa-like) - 7% of crown, damage on the lower-right side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #29 (upper-center): Limb dieback (Eutypa-like) - 7% of crown, damage on the lower-right side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #16 (upper-left): Limb dieback (Eutypa-like) - 7% of crown, damage on the upper-left side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #22 (upper-right): Limb dieback (Eutypa-like) - 7% of crown, damage on the left side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #68 (lower-right): Limb dieback (Eutypa-like) - 6% of crown, damage on the left side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #62 (middle-right): Whole-canopy stress - 6% of crown
+      Action: Whole crown is stressed: check irrigation and soil moisture first, then nutrients, roots, and trunk.
+  Tree #51 (middle-right): Limb dieback (Eutypa-like) - 6% of crown, damage on the upper-right side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #6 (upper-left): Limb dieback (Eutypa-like) - 5% of crown, damage on the upper-left side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+  Tree #73 (lower-center): Limb dieback (Eutypa-like) - 5% of crown, damage on the lower-left side of the crown
+      Action: Inspect the affected limb for cankers at old pruning wounds, amber gum, and a brown wedge in cut wood. If confirmed, prune at least 1 ft (30 cm) below the canker in dry summer weather and remove the wood (UC IPM). Send a sample to a lab if unsure: Botryosphaeria causes similar dieback.
+================================================================
+METHOD
+  Crowns are found from color and split with a watershed. Each crown is scored by a neural
+  network (crown-sized windows) plus a dead-foliage color check. Damage concentrated on one side
+  of the crown (>= 65% of it within a 135-degree wedge) is flagged as limb dieback,
+  the typical Eutypa pattern. This is a screening flag, not a diagnosis.
+  Best survey times: summer (dead leaves contrast with green foliage) and winter (Eutypa-killed
+  limbs keep dry leaves after healthy limbs drop theirs).
+================================================================

@@ -358,7 +358,13 @@ Most of the pipeline (`stitch_grid`, `rgb_health`, reports) carries over unchang
 </table>
 
 ### 🌾 Field work
-Collect real survey imagery at CA LEAF planting sites, and get feedback from coordinators on which stress signs matter most in the field.
+**CA LEAF feedback (Nov 2026):** coordinators flagged two real needs:
+- **Eutypa dieback in ~40 apricot trees**
+- **Timing cover-crop termination** (cereal grains and brassicas)
+
+Two new tools now address them. *Orchard mode* screens each tree for one-sided limb dieback, and *cover crop mode* tracks growth stage to time termination. See [ml/README.md](ml/README.md#for-ca-leaf-orchard-dieback-and-cover-crop-timing).
+
+Next: fly the apricot grove and cover-crop plots, then confirm flagged trees on the ground.
 
 ---
 

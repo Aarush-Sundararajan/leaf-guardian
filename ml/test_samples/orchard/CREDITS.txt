@@ -1,0 +1,1 @@
+larch_drone_sample.jpg: Forest Damages - Larch Casebearer (Swedish Forest Agency), test split, site B04. License: CDLA-Permissive 1.0. Via AgML (Project-AgML/larch_casebearer_uav_detection).
