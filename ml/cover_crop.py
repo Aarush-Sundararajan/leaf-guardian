@@ -42,6 +42,7 @@ from PIL.ExifTags import TAGS
 WORK_SIZE = 1600
 FLOWER_START = 0.02        # >= 2% of the image in flower -> flowering has started
 MATURE_START = 0.25        # >= 25% of the vegetation straw-colored -> drying down / heading
+ESTABLISHED = 0.30         # below 30% green cover the stand is still establishing; straw color is just soil
 SLOW_GROWTH = 0.02         # green cover rising < 2 points between flights -> growth has slowed
 CLOSED_CANOPY = 0.85       # cover above this can't rise much further
 GREENNESS_DROP = 0.10      # greenness 10% below its peak -> past peak
@@ -107,6 +108,10 @@ def measure(bgr):
 def stage(m, crop):
     if crop in ('brassica', 'mix') and m['flowering'] >= FLOWER_START:
         return 'Flowering', 'Terminate now: brassicas are flowering. Cut before seed set.'
+    # A young stand is mostly bare soil, and tan soil looks like straw (seen on the first real field,
+    # 28 Nov 2026: 7% green cover, 56-97% "straw"). Drying only means something once the canopy has filled in.
+    if m['green_cover'] < ESTABLISHED:
+        return 'Establishing', 'Seedlings are still establishing. Keep growing and re-fly in about 2 weeks.'
     if crop in ('cereal', 'mix') and m['mature'] >= MATURE_START:
         return 'Heading / drying down', 'Terminate soon (within ~1 week): plants are heading and drying.'
     return 'Vegetative', 'Keep growing. Re-fly in 1-2 weeks.'

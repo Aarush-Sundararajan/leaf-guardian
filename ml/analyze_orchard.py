@@ -83,6 +83,7 @@ def soil_like(bgr, live):
     Returns (soil-like mask, whether a soil model could be built)."""
     far = cv2.dilate(live.astype(np.uint8), cv2.getStructuringElement(
         cv2.MORPH_ELLIPSE, (max(9, min(bgr.shape[:2]) // 12) | 1,) * 2)) == 0
+    far &= bgr.max(2) > 12          # ignore empty (black) parts of a mosaic: they are not ground
     lab = cv2.cvtColor(bgr, cv2.COLOR_BGR2LAB).reshape(-1, 3).astype(np.float32)
     ground = lab[far.ravel()]
     if len(ground) < 2000:
