@@ -97,12 +97,22 @@ def health_heatmap(model, meta, bgr, scales=SCALES['site']):
 # 2. Vegetation mask and individual plants
 # ---------------------------------------------------------------------------
 
-def vegetation_mask(bgr):
-    """Pixel-level plant mask (same color rule as health_model.vegetation_fraction), cleaned up."""
+def vegetation_mask(bgr, sparse=False):
+    """Pixel-level plant mask (same color rule as health_model.vegetation_fraction), cleaned up.
+
+    sparse=True is for fine-grained vegetation seen from a height (seedlings in furrows, grass, thin
+    canopies): instead of keeping only solid blobs, it marks zones where at least 10% of nearby pixels
+    are plant-colored. The result is "vegetated ground", not individual leaves."""
     hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
     h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
     # yellow counts only when bright and strongly saturated (yellowing leaves); dry tan soil is H~19, S~95
     veg = (((h >= 33) & (h <= 85) & (s > 30)) | ((h >= 20) & (h < 33) & (s > 120) & (v > 110))) & (v > 30)
+    if sparse:
+        win = max(9, int(min(bgr.shape[:2]) / 60)) | 1
+        density = cv2.blur(veg.astype(np.float32), (win, win))
+        zone = (cv2.GaussianBlur(density, (0, 0), win / 3) > 0.10).astype(np.uint8)
+        zone = cv2.morphologyEx(zone, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (win, win)))
+        return zone > 0
     veg = veg.astype(np.uint8) * 255
     k = max(3, int(min(bgr.shape[:2]) / 150)) | 1
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
@@ -160,7 +170,7 @@ def size_text(px, total_px, px_per_m2):
     return f'{pct:.1f}% of site' + (f', ~{px / px_per_m2:.1f} m²' if px_per_m2 else '')
 
 
-def problem_areas(heat, veg, px_per_m2):
+def problem_areas(heat, veg, px_per_m2, site_px=None):
     H, W = heat.shape
     bad = (veg & (heat < PROBLEM_BELOW)).astype(np.uint8)
     k = max(3, int(min(H, W) / 60)) | 1
@@ -179,7 +189,7 @@ def problem_areas(heat, veg, px_per_m2):
             'score': score,
             'tier': tier,
             'pixels': int(px),
-            'size': size_text(px, H * W, px_per_m2),
+            'size': size_text(px, site_px or H * W, px_per_m2),
             'location': position_name(cents[i][1], cents[i][0], H, W),
             'center_xy': [int(cents[i][0]), int(cents[i][1])],
             'priority': float((1 - score) * px),
@@ -190,7 +200,7 @@ def problem_areas(heat, veg, px_per_m2):
     return areas
 
 
-def plants_table(labels, heat, px_per_m2):
+def plants_table(labels, heat, px_per_m2, site_px=None):
     H, W = heat.shape
     plants = []
     for i in range(1, labels.max() + 1):
@@ -201,7 +211,7 @@ def plants_table(labels, heat, px_per_m2):
         ys, xs = np.nonzero(m)
         score = float(heat[m].mean())
         plants.append({'mask': m, 'score': score, 'tier': classify_tier(score), 'pixels': px,
-                       'size': size_text(px, H * W, px_per_m2),
+                       'size': size_text(px, site_px or H * W, px_per_m2),
                        'location': position_name(ys.mean(), xs.mean(), H, W),
                        'center_xy': [int(xs.mean()), int(ys.mean())]})
     plants.sort(key=lambda p: p['score'])
@@ -242,10 +252,10 @@ def draw_heatmap(work, heat, veg):
     return np.where(veg[..., None], blend, (work * 0.45).astype(np.uint8))
 
 
-def report(label, heat, veg, plants, areas, gsd):
+def report(label, heat, veg, plants, areas, gsd, site_px=None):
     H, W = heat.shape
     sep = '=' * 64
-    plant_share = 100 * veg.mean()
+    plant_share = 100 * veg.sum() / (site_px or veg.size)
     counts = {t: sum(p['tier'] == t for p in plants) for t in TIER_ORDER}
     overall = float(heat[veg].mean()) if veg.any() else float('nan')
     lines = [sep, 'LEAF GUARDIAN SITE HEALTH REPORT (area mode, neural network)', f'Site: {label}',
@@ -273,32 +283,35 @@ def report(label, heat, veg, plants, areas, gsd):
     return '\n'.join(lines)
 
 
-def analyze(composite, model, meta, label='site', gsd=None, kind='site'):
+def analyze(composite, model, meta, label='site', gsd=None, kind='site', work_size=None, scales=None, sparse=False):
     """Run the full area analysis on one BGR image. Used by main() and by the web app (app.py).
 
+    work_size / scales override the working resolution and window sizes (for large mosaics, where the
+    default 1600 px would blur plants away). Empty (black) mosaic areas are left out of all percentages.
     kind: 'site' (drone survey / stitched image, many plants) or 'closeup' (one plant fills the photo).
     Returns a dict with the working image, heatmap, vegetation mask, plants, problem areas,
     rendered map / heatmap images, the text report, and a JSON-ready summary.
     """
     h, w = composite.shape[:2]
-    scale = min(1.0, WORK_SIZE / max(h, w))
+    scale = min(1.0, (work_size or WORK_SIZE) / max(h, w))
     work = cv2.resize(composite, (round(w * scale), round(h * scale)), interpolation=cv2.INTER_AREA)
+    site_px = int((work.max(2) > 12).sum())          # photographed ground; black = gaps in a mosaic
     with torch.no_grad():
-        heat = health_heatmap(model, meta, work, SCALES[kind])
-    veg = vegetation_mask(work)
+        heat = health_heatmap(model, meta, work, scales or SCALES[kind])
+    veg = vegetation_mask(work, sparse)
     px_per_m2 = (100 / (gsd / scale)) ** 2 if gsd else None
-    plants = plants_table(split_plants(veg), heat, px_per_m2)
-    areas = problem_areas(heat, veg, px_per_m2)
+    plants = plants_table(split_plants(veg), heat, px_per_m2, site_px)
+    areas = problem_areas(heat, veg, px_per_m2, site_px)
     strip = lambda d: {k: v for k, v in d.items() if k != 'mask'}   # noqa: E731
     return {
         'work': work, 'heat': heat, 'veg': veg, 'plants': plants, 'areas': areas,
         'map_img': draw_map(work, veg, plants, areas),
         'heat_img': draw_heatmap(work, heat, veg),
-        'report': report(label, heat, veg, plants, areas, gsd),
+        'report': report(label, heat, veg, plants, areas, gsd, site_px),
         'summary': {
             'site': label, 'model': meta['model'], 'kind': kind,
             'overall_health': float(heat[veg].mean()) if veg.any() else None,
-            'plant_cover': float(veg.mean()),
+            'plant_cover': float(veg.sum() / max(1, site_px)),
             'tier_counts': {t: sum(p['tier'] == t for p in plants) for t in TIER_ORDER},
             'plants': [strip(p) for p in plants], 'problem_areas': [strip(x) for x in areas],
         },
@@ -313,13 +326,19 @@ def main():
     ap.add_argument('--gsd', type=float, default=None,
                     help='ground sample distance of the ORIGINAL image in cm per pixel (for m² areas)')
     ap.add_argument('--closeup', action='store_true', help='image is a close-up of one plant, not a site survey')
+    ap.add_argument('--work-size', type=int, default=None, help='working long side in px (default 1600; use ~4000 for mosaics)')
+    ap.add_argument('--windows', type=float, nargs='+', default=None,
+                    help='window sizes as fractions of the short side, e.g. 0.083 0.042 for mosaics')
+    ap.add_argument('--sparse', action='store_true',
+                    help='fine-grained vegetation (seedlings, grass): map vegetated zones instead of solid plants')
     ap.add_argument('--out', default=None)
     a = ap.parse_args()
 
     composite, _, _ = load_site(a.site)
     model, meta = load_model(os.path.join('ml', 'runs', a.run, 'best.pt'))
     label = os.path.basename(os.path.normpath(a.site if os.path.isdir(a.site) else os.path.splitext(a.site)[0]))
-    r = analyze(composite, model, meta, label, a.gsd, 'closeup' if a.closeup else 'site')
+    r = analyze(composite, model, meta, label, a.gsd, 'closeup' if a.closeup else 'site', a.work_size,
+                tuple(a.windows) if a.windows else None, a.sparse)
 
     base = a.site if os.path.isdir(a.site) else os.path.dirname(a.site)
     out = a.out or os.path.join(base, 'nn_results')
