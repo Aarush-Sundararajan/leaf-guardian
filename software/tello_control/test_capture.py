@@ -26,7 +26,7 @@ PATH_C     = os.path.join(_IMG_DIR, 'test_capture_methodC.jpg')
 
 
 def _stretch(ch):
-    """Per-channel histogram stretch: map 2nd–98th percentile to 0–255."""
+    """Per-channel histogram stretch: map 2nd-98th percentile to 0-255."""
     lo, hi = float(np.percentile(ch, 2)), float(np.percentile(ch, 98))
     if hi <= lo:
         return ch.copy()
@@ -80,28 +80,28 @@ try:
 
     if frame is None:
         raise RuntimeError(
-            f'No valid frame after {FLUSH_S + MAX_WAIT_S}s — stream may be stuck'
+            f'No valid frame after {FLUSH_S + MAX_WAIT_S}s - stream may be stuck'
         )
 
     os.makedirs(_IMG_DIR, exist_ok=True)
     b, g, r = cv2.split(frame)
     h, w    = frame.shape[:2]
-    print(f'Raw channel means — R: {r.mean():.1f}  G: {g.mean():.1f}  B: {b.mean():.1f}  '
+    print(f'Raw channel means - R: {r.mean():.1f}  G: {g.mean():.1f}  B: {b.mean():.1f}  '
           f'(overall mean: {mean_val:.1f})  [{w}x{h}]')
 
     cv2.imwrite(RAW_PATH, frame)
     print(f'Raw saved to {RAW_PATH}')
 
-    # Method A: empirical Tello-specific scaling (R×1.8, G×1.2, B×0.7)
+    # Method A: empirical Tello-specific scaling (Rx1.8, Gx1.2, Bx0.7)
     method_a = cv2.merge([
         np.clip(b.astype(float) * 0.7, 0, 255).astype('uint8'),
         np.clip(g.astype(float) * 1.2, 0, 255).astype('uint8'),
         np.clip(r.astype(float) * 1.8, 0, 255).astype('uint8'),
     ])
     cv2.imwrite(PATH_A, method_a)
-    print(f'Method A (manual R×1.8 G×1.2 B×0.7) saved to {PATH_A}')
+    print(f'Method A (manual Rx1.8 Gx1.2 Bx0.7) saved to {PATH_A}')
 
-    # Method B: per-channel histogram stretch (2nd–98th percentile → 0–255)
+    # Method B: per-channel histogram stretch (2nd-98th percentile -> 0-255)
     cv2.imwrite(PATH_B, cv2.merge([_stretch(b), _stretch(g), _stretch(r)]))
     print(f'Method B (per-channel histogram stretch) saved to {PATH_B}')
 

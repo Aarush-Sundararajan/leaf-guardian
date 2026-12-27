@@ -3,7 +3,7 @@ Lawnmower survey mission for DJI Tello.
 
 Flies a back-and-forth grid over a rows x cols area, capturing a photo
 at every waypoint, then automatically stitches the results into a health
-map. Photo capture is a placeholder stub — swap in a real camera trigger
+map. Photo capture is a placeholder stub - swap in a real camera trigger
 by editing capture_photo() only.
 
 Usage:
@@ -31,7 +31,7 @@ _REPO_ROOT  = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..
 FLIGHT_LOGS = os.path.join(_REPO_ROOT, 'data', 'flight_logs')
 
 # ---------------------------------------------------------------------------
-# Mock drone — identical public interface to djitellopy.Tello
+# Mock drone - identical public interface to djitellopy.Tello
 # ---------------------------------------------------------------------------
 class MockTello:
     """Hardware-free stand-in for djitellopy.Tello.
@@ -100,7 +100,7 @@ def capture_photo_mock(waypoint_idx, row_0, col_0, photo_dir):
     }
 
 
-# HARDWARE TEST DAY CHECKLIST — June 26
+# HARDWARE TEST DAY CHECKLIST - June 26
 # Before relying on capture_photo_real() in a live mission, verify:
 #
 # 1. streamon() init: call tello.streamon() and immediately read a few frames
@@ -108,7 +108,7 @@ def capture_photo_mock(waypoint_idx, row_0, col_0, photo_dir):
 #    the first move command. A brief time.sleep(1-2s) after streamon() is often
 #    needed for the UDP video feed to start delivering non-zero frames.
 #
-# 2. Capture timing: djitellopy move commands are blocking — the SDK waits for
+# 2. Capture timing: djitellopy move commands are blocking - the SDK waits for
 #    the drone to acknowledge completion before returning. Confirm the drone is
 #    actually stationary (not still decelerating) when capture_photo_real() is
 #    called. If images are blurry, add a short sleep between move completion
@@ -147,8 +147,8 @@ def generate_lawnmower_path(rows, cols):
     """Return an ordered list of steps for a lawnmower survey.
 
     Each step is a tuple:
-      ('capture', row, col)          — hover and shoot  (0-indexed)
-      ('move', direction, distance)  — fly to next position
+      ('capture', row, col)          - hover and shoot  (0-indexed)
+      ('move', direction, distance)  - fly to next position
 
     Even columns travel forward (row 0 -> rows-1).
     Odd  columns travel back   (row rows-1 -> 0).

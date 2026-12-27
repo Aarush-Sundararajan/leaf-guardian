@@ -1,28 +1,26 @@
 ============================================================
 LEAF GUARDIAN SITE HEALTH REPORT (neural network)
 Site: site_B_all_healthy
-Date: 2026-11-07 17:54
+Date: 2026-12-26 16:39
 Grid: 4 x 4 zones (16 with plants, 0 without)
 ============================================================
 SUMMARY
-  Critical:         2 zones (12% of plant zones)
-  Action Needed:    1 zones (6% of plant zones)
-  Monitor:          2 zones (12% of plant zones)
-  Healthy:         11 zones (69% of plant zones)
-  Overall plant health score: 0.74 / 1.00
+  Critical:         3 zones (19% of plant zones)
+  Action Needed:    0 zones (0% of plant zones)
+  Monitor:          0 zones (0% of plant zones)
+  Healthy:         13 zones (81% of plant zones)
+  Overall plant health score: 0.75 / 1.00
 ============================================================
 WHERE TO FOCUS
-  #1  UPPER-RIGHT area: 1 zone(s), worst tier Critical, avg score 0.10
+  #1  UPPER-RIGHT area: 1 zone(s), worst tier Critical, avg score 0.13
       Zones (row,col): (2,4)
-      Action: Immediate intervention required — likely plant loss without action within 48 hours
-  #2  LOWER-LEFT area: 1 zone(s), worst tier Critical, avg score 0.11
+      Action: Immediate intervention required - likely plant loss without action within 48 hours
+  #2  LOWER-LEFT area: 1 zone(s), worst tier Critical, avg score 0.13
       Zones (row,col): (4,1)
-      Action: Immediate intervention required — likely plant loss without action within 48 hours
-  #3  UPPER-LEFT area: 1 zone(s), worst tier Action Needed, avg score 0.36
-      Zones (row,col): (2,1)
-      Action: Prioritize irrigation and inspect for pests or disease within 1 week
-
-  Also keep an eye on 2 Monitor zone(s): (3,1), (4,4)
+      Action: Immediate intervention required - likely plant loss without action within 48 hours
+  #3  LOWER-RIGHT area: 1 zone(s), worst tier Critical, avg score 0.19
+      Zones (row,col): (4,4)
+      Action: Immediate intervention required - likely plant loss without action within 48 hours
 ============================================================
 METHOD
   Each zone scored by a convnext_tiny.fb_in22k_ft_in1k neural network fine-tuned to tell healthy

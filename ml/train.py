@@ -35,7 +35,7 @@ def get_args():
     p.add_argument('--epochs', type=int, default=10)
     p.add_argument('--lr', type=float, default=1e-4)
     p.add_argument('--workers', type=int, default=8)
-    p.add_argument('--run', default='health_v2')
+    p.add_argument('--run', default='health_v3')
     return p.parse_args()
 
 

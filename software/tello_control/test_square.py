@@ -1,7 +1,7 @@
 """
 Square pattern flight test for DJI Tello.
 
-Flies a 60 cm x 60 cm square: forward, right, back, left — returning to
+Flies a 60 cm x 60 cm square: forward, right, back, left - returning to
 roughly the takeoff position. Useful for confirming that move commands are
 accurate and the drone tracks straight lines without excessive drift.
 

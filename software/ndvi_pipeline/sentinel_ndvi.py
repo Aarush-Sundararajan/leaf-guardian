@@ -68,7 +68,7 @@ def compute_ndvi(red_path, nir_path, label, grid_size=4, lat=None, lon=None, hal
     plt.figure(figsize=(10, 8))
     plt.imshow(ndvi, cmap='RdYlGn', vmin=-0.2, vmax=0.8)
     plt.colorbar(label='NDVI')
-    plt.title(f'Sentinel-2 NDVI — {label}')
+    plt.title(f'Sentinel-2 NDVI - {label}')
     plt.savefig(f'data/sentinel_data/color_images/ndvi_{label}.png', dpi=150)
     plt.close()
     print(f"Saved to data/sentinel_data/color_images/ndvi_{label}.png")
@@ -76,7 +76,7 @@ def compute_ndvi(red_path, nir_path, label, grid_size=4, lat=None, lon=None, hal
     return ndvi_health_grid(ndvi, grid_size, label)
 
 if __name__ == '__main__':
-    # Coyote Hills, August 2022 — cropped 2 km × 2 km around the restoration site
+    # Coyote Hills, August 2022 - cropped 2 km x 2 km around the restoration site
     compute_ndvi(
         'data/sentinel_data/2022_aug/T10SEG_20220812T184931_B04_10m.jp2',
         'data/sentinel_data/2022_aug/T10SEG_20220812T184931_B08_10m.jp2',

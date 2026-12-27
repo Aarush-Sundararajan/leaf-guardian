@@ -1,4 +1,4 @@
-# VERTICAL GRID MISSION — captures a grid of forward-facing photos at different
+# VERTICAL GRID MISSION - captures a grid of forward-facing photos at different
 # heights and lateral positions. Useful for mapping vegetation on slopes, walls,
 # or any vertical surface. Requires ROWS * STEP_V cm of vertical clearance above
 # the takeoff point. For a 3x3 grid with STEP_V=40: needs ~120 cm clear above takeoff.
@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(__file__), '..'
 from stitch_grid import run as stitch_run
 
 # ---------------------------------------------------------------------------
-# Parameters — edit these to change the grid layout
+# Parameters - edit these to change the grid layout
 # ---------------------------------------------------------------------------
 ROWS        = 3    # number of vertical rows (top to bottom)
 COLS        = 3    # number of columns per row (left to right)
@@ -40,7 +40,7 @@ for _flag, _key in (('--rows', 'ROWS'), ('--cols', 'COLS')):
         globals()[_key] = int(sys.argv[sys.argv.index(_flag) + 1])
 
 # ---------------------------------------------------------------------------
-# MockTello — hardware-free stand-in (no streamon/get_frame_read needed)
+# MockTello - hardware-free stand-in (no streamon/get_frame_read needed)
 # ---------------------------------------------------------------------------
 class MockTello:
     _battery = 85
@@ -68,7 +68,7 @@ class MockTello:
 # Frame capture
 # ---------------------------------------------------------------------------
 def _wb_method_a(frame):
-    """Empirical Tello blue-cast correction: R×1.8, G×1.2, B×0.7."""
+    """Empirical Tello blue-cast correction: Rx1.8, Gx1.2, Bx0.7."""
     b, g, r = cv2.split(frame)
     return cv2.merge([
         np.clip(b.astype(float) * 0.7, 0, 255).astype('uint8'),
@@ -89,7 +89,7 @@ def capture_real(drone):
         if float(frame.mean()) > MIN_MEAN:
             return _wb_method_a(frame)
 
-    raise RuntimeError('No valid frame after flush — stream may be stuck')
+    raise RuntimeError('No valid frame after flush - stream may be stuck')
 
 
 def capture_mock(row, col):
@@ -155,8 +155,8 @@ try:
     # -----------------------------------------------------------------------
     # Lawnmower grid capture
     # Row 1 is the topmost row; drone descends between rows.
-    # Odd rows (1, 3, ...) travel left → right.
-    # Even rows (2, 4, ...) travel right → left.
+    # Odd rows (1, 3, ...) travel left -> right.
+    # Even rows (2, 4, ...) travel right -> left.
     # -----------------------------------------------------------------------
     for row in range(1, ROWS + 1):
         going_right = (row % 2 == 1)
@@ -191,8 +191,8 @@ try:
         drone.move_up(vertical_lost)
         time.sleep(2)
 
-    # After the last row: odd ROWS → ended going right → at rightmost col
-    #                     even ROWS → ended going left  → at leftmost col
+    # After the last row: odd ROWS -> ended going right -> at rightmost col
+    #                     even ROWS -> ended going left  -> at leftmost col
     last_row_ends_right = (ROWS % 2 == 1)
     current_col         = COLS if last_row_ends_right else 1
     center_col          = (COLS + 1) / 2

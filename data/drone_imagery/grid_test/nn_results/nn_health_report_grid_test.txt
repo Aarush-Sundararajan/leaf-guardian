@@ -14,7 +14,7 @@ SUMMARY
 WHERE TO FOCUS
   #1  MIDDLE-RIGHT area: 1 zone(s), worst tier Critical, avg score 0.14
       Zones (row,col): (4,5)
-      Action: Immediate intervention required — likely plant loss without action within 48 hours
+      Action: Immediate intervention required - likely plant loss without action within 48 hours
 ============================================================
 METHOD
   Each zone scored by a convnext_tiny.fb_in22k_ft_in1k neural network fine-tuned to tell healthy

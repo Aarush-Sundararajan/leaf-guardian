@@ -1,43 +1,60 @@
-# Test samples for checking the model by hand
+# Test samples
 
-Every image here comes from the **held-out test split**, so the model never saw it during training. Regenerate with `ml/make_test_samples.py`.
+Images for checking the model by hand. Everything here comes from the held-out test split, so the model never trained on it. `make_test_samples.py` and `make_mock_orchard.py` rebuild the set.
 
-## `individual/`: 43 single photos
+## individual/
 
-About two healthy and two stressed photos from each of the 11 training sources. **The true answer is the start of the filename** (`healthy__…` or `stressed__…`). Cover it up, make your own guess, then run the model:
+43 single photos, about two healthy and two stressed from each of the original 11 sources. The true label is the start of the file name (`healthy__...` or `stressed__...`). To see what the model says:
 
 ```bash
 .venv/Scripts/python ml/predict.py ml/test_samples/individual
 ```
 
-This prints the model's prediction and confidence for every photo and saves a labeled gallery, `ml/test_samples/individual_predictions.png`.
+It prints a prediction for each photo and saves a gallery marked right or wrong.
 
-## `individual_ca_natives/`: 24 California native plants
+## individual_ca_natives/
 
-Held-out iNaturalist photos of California native species. The filename gives the true label and the species (`stressed__California-buckeye__12.jpg`). Photographer credits are in `CREDITS.txt`.
+24 iNaturalist photos of California native plants. The file name has the label and the species. Photographer credits are in `CREDITS.txt`.
 
 ```bash
 .venv/Scripts/python ml/predict.py ml/test_samples/individual_ca_natives
 ```
 
-## `sites/`: mock stitched sites
+## sites/
 
-Each site is a 4 × 4 mosaic of test images from **one** source, so it looks like a single field. A few tiles are stressed in a known pattern:
+Three mock sites. Each is a 4 by 4 mosaic of test photos from one source, with stressed tiles in a known pattern.
 
-| Site | Pattern | Source |
-|:--|:--|:--|
-| `site_A_cluster.jpg` | 2 × 2 stressed block upper-left + 1 stressed tile lower-right | soybean wilt (canopy, subtle) |
-| `site_B_all_healthy.jpg` | All healthy (checks for false alarms) | SoyNet |
-| `site_C_band.jpg` | Diagonal band of stressed tiles | SoyNet |
+| Site | Pattern |
+|:--|:--|
+| `site_A_cluster.jpg` | A 2 by 2 stressed block at upper left and one stressed tile at lower right |
+| `site_B_all_healthy.jpg` | All healthy, to check for false alarms |
+| `site_C_band.jpg` | A diagonal band of stressed tiles |
 
-The answer keys are `<site>_answer_key.png` (green = healthy, red = stressed) and `.json`. Try area mode (`ml/analyze_areas.py <site>.jpg`), or run grid mode with a 4 × 4 grid so the zones line up with the tiles:
+The answer keys are `<site>_answer_key.png` (green healthy, red stressed) and `.json`.
 
 ```bash
+.venv/Scripts/python ml/analyze_areas.py ml/test_samples/sites/site_A_cluster.jpg
 .venv/Scripts/python ml/analyze_site.py ml/test_samples/sites/site_A_cluster.jpg --grid 4
 ```
 
-Then compare `sites/nn_results/nn_health_map_site_A_cluster.png` with the answer key. **Focus area #1 should be the upper-left block.**
+Results go in `sites/nn_results/`. Problem area 1 on site A should be the upper left block.
 
-## Image sources and licenses
+## orchard/
 
-Images are resized copies from these public datasets (all CC BY 4.0 unless noted), via [AgML](https://project-agml.github.io/) on Hugging Face and [PlantDoc](https://github.com/pratikkayal/PlantDoc-Dataset): Soybean leaf wilt (Banerjee et al. 2025), Maize nitrogen deficiency (Salaić et al. 2023), CoLeaf-DB, Banana leaf nutrients (Sunitha et al. 2023), MH-SoyaHealthVision (Shinde & Attar 2025), SoyNet, Grapevine leaf disease (Portugal), Bean disease Uganda, Three-plant leaf disease (Huq et al. 2025), PlantDoc (CC BY 4.0). See [`../DATASETS.md`](../DATASETS.md) for links.
+`mock_orchard.jpg` has 16 round crowns on dry soil: 8 healthy, 4 with one dead limb, 2 with scattered stress, 2 mostly dead. The answer key is next to it. `larch_drone_sample.jpg` is a real drone image of larch forest with moth damage.
+
+```bash
+.venv/Scripts/python ml/analyze_orchard.py ml/test_samples/orchard/mock_orchard.jpg
+```
+
+## cover_crop/
+
+`mustard_flowering.jpg` is a flowering mustard photo for the cover crop check.
+
+```bash
+.venv/Scripts/python ml/cover_crop.py ml/test_samples/cover_crop/mustard_flowering.jpg --crop brassica
+```
+
+## Sources
+
+The photos are resized copies from public datasets, mostly CC BY 4.0, via [AgML](https://project-agml.github.io/) and [PlantDoc](https://github.com/pratikkayal/PlantDoc-Dataset). The full list with links is in [DATASETS.md](../DATASETS.md). Credits for individual iNaturalist photos and the larch image are in the `CREDITS.txt` files.

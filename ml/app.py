@@ -31,13 +31,13 @@ from cover_crop import analyze_cover_crop, photo_date   # noqa: E402
 from health_model import load_model   # noqa: E402
 from stitch_grid import scan_grid_folder, stitch_composite   # noqa: E402
 
-RUN = os.environ.get('LEAF_RUN', 'health_v2')
+RUN = os.environ.get('LEAF_RUN', 'health_v3')
 MAX_UPLOAD_MB = 80
 KINDS = ('site', 'closeup', 'orchard', 'covercrop')
 
 # One-click examples: (id, title, subtitle, image file or row.col.jpg folder, mode)
 SAMPLES = [
-    ('real_overhead', 'Real overhead photos', 'Rose bed + walkway, 2×2 stitched', 'data/drone_imagery/grid_test', 'site'),
+    ('real_overhead', 'Real overhead photos', 'Rose bed + walkway, 2x2 stitched', 'data/drone_imagery/grid_test', 'site'),
     ('site_A', 'Mock site A', 'Wilting block upper-left + one tile lower-right', 'ml/test_samples/sites/site_A_cluster.jpg', 'site'),
     ('site_B', 'Mock site B', 'All healthy (checks false alarms)', 'ml/test_samples/sites/site_B_all_healthy.jpg', 'site'),
     ('site_C', 'Mock site C', 'Diagonal band of stressed plants', 'ml/test_samples/sites/site_C_band.jpg', 'site'),
@@ -102,15 +102,15 @@ def build_area(r):
     focus = ''.join(
         f'<div class="item"><div class="num" style="--c:var({TIER[a["tier"]]})">{a["rank"]}</div><div>'
         f'<h3>{esc(a["location"].capitalize())}{pill(a["tier"], TIER[a["tier"]])}</h3>'
-        f'<p>Health {a["score"]:.2f} · {esc(a["size"])}</p></div></div>' for a in areas
-    ) or '<div class="ok">✅ No Action Needed or Critical areas found. Keep the regular monitoring schedule.</div>'
+        f'<p>Health {a["score"]:.2f} | {esc(a["size"])}</p></div></div>' for a in areas
+    ) or '<div class="ok">No Action Needed or Critical areas found. Keep the regular monitoring schedule.</div>'
     plants = s['plants']
     table = ('<table><tr><th>#</th><th>Location</th><th>Health</th><th>Tier</th><th>Size</th></tr>' + ''.join(
         f'<tr><td>{p["id"]}</td><td>{esc(p["location"])}</td><td>{p["score"]:.2f}</td>'
         f'<td>{pill(p["tier"], TIER[p["tier"]])}</td><td>{esc(p["size"].split(",")[0])}</td></tr>' for p in plants[:25])
         + '</table>') if plants else '<p class="note">No vegetation detected.</p>'
     return {
-        'stats': [stat('Overall plant health', '—' if h is None else f'{h:.2f}', hv, bar=h),
+        'stats': [stat('Overall plant health', 'n/a' if h is None else f'{h:.2f}', hv, bar=h),
                   stat('Plant cover', f"{s['plant_cover']:.0%}", '--brand', bar=s['plant_cover']),
                   stat('Plants / patches', str(len(plants)), sub=counts),
                   stat('Problem areas', str(len(areas)), '--critical' if areas else '--healthy')],
@@ -131,11 +131,11 @@ def build_orchard(r):
     flagged = sorted([t for t in trees if t['status'] != HEALTHY], key=lambda t: -t['dieback_pct'])
     inspect = ''.join(
         f'<div class="item"><div class="num" style="--c:var({STATUS[t["status"]]})">{t["id"]}</div><div>'
-        f'<h3>Tree #{t["id"]} · {esc(t["location"])}{pill(t["status"], STATUS[t["status"]])}</h3>'
+        f'<h3>Tree #{t["id"]} | {esc(t["location"])}{pill(t["status"], STATUS[t["status"]])}</h3>'
         f'<p>{t["dieback_pct"]:.0f}% of crown dead or stressed'
         + (f', on the <b>{esc(t["damaged_side"])}</b> side' if t['damaged_side'] else '') + '</p>'
         f'<p>{esc(ACTIONS[t["status"]])}</p></div></div>' for t in flagged[:15]
-    ) or '<div class="ok">✅ No trees with dieback found in this image.</div>'
+    ) or '<div class="ok">No trees with dieback found in this image.</div>'
     table = ('<table><tr><th>Tree</th><th>Location</th><th>Dieback</th><th>One-sided</th><th>Status</th></tr>' + ''.join(
         f'<tr><td>{t["id"]}</td><td>{esc(t["location"])}</td><td>{t["dieback_pct"]:.0f}%</td>'
         f'<td>{t["one_sided"]:.0%}</td><td>{pill(t["status"], STATUS[t["status"]])}</td></tr>' for t in trees[:60])
@@ -143,7 +143,7 @@ def build_orchard(r):
     legend = ''.join(f'<span style="--c:var({v})">{k}</span>' for k, v in STATUS.items()) + \
         '<span style="--c:#e6282c">Red tint = dead / stressed foliage</span>'
     return {
-        'stats': [stat('Trees found', str(len(trees)), sub=f"crown ≈ {s['crown_diameter_px']} px"),
+        'stats': [stat('Trees found', str(len(trees)), sub=f"crown about {s['crown_diameter_px']} px"),
                   stat('Healthy', str(c[HEALTHY]), '--healthy'),
                   stat('Limb dieback (Eutypa-like)', str(c[LIMB]), '--critical' if c[LIMB] else None),
                   stat('Other stress / decline', str(c[DIFFUSE] + c[SEVERE]), '--action' if c[DIFFUSE] + c[SEVERE] else None)],
@@ -229,7 +229,7 @@ def run_analyze():
     if any(b is None or min(b.shape[:2]) < 64 for _, b, _ in images):
         return jsonify(error='Image is too small to analyze.'), 400
 
-    small = [f'{n} ({b.shape[1]}×{b.shape[0]})' for n, b, _ in images if max(b.shape[:2]) < 1000]
+    small = [f'{n} ({b.shape[1]}x{b.shape[0]})' for n, b, _ in images if max(b.shape[:2]) < 1000]
     warning = (f'Low resolution: {", ".join(small)}. The model needs leaf-level detail, so results on small images '
                'are less reliable. Use the original photos if you can.') if small else None
     if crown_m and not gsd and kind == 'orchard':
@@ -277,7 +277,7 @@ PAGE = r'''<!doctype html>
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
 header{background:linear-gradient(110deg,#0f2a1c,#1f5a39 60%,#2e7d4f);color:#fff;padding:22px 24px}
 header .wrap{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px}
-header .logo{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:22px}
+header .logo{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:15px;font-weight:700;letter-spacing:.5px}
 header h1{margin:0;font-size:20px;font-weight:700;letter-spacing:.2px}
 header p{margin:0;opacity:.8;font-size:13px}
 main{max-width:1240px;margin:0 auto;padding:20px 16px 48px;display:grid;grid-template-columns:350px 1fr;gap:20px;align-items:start}
@@ -350,15 +350,15 @@ a.dl{font-size:13px;color:var(--brand);text-decoration:none;font-weight:600}
 </head>
 <body>
 <header><div class="wrap">
-  <div class="logo">🍃</div>
-  <div><h1>LEAF Guardian · Site Analyzer</h1>
+  <div class="logo">LG</div>
+  <div><h1>LEAF Guardian | Site Analyzer</h1>
   <p>Upload drone or phone photos to find plants that need care</p></div>
 </div></header>
 
 <main>
   <aside>
     <div class="card">
-      <h2>1 · What are you checking?</h2>
+      <h2>1 | What are you checking?</h2>
       <div class="seg" id="kind">
         <button class="on" data-k="site">Site / drone survey<small>many plants</small></button>
         <button data-k="closeup">Close-up<small>one plant fills the photo</small></button>
@@ -396,8 +396,7 @@ a.dl{font-size:13px;color:var(--brand);text-decoration:none;font-weight:600}
   </aside>
 
   <section>
-    <div class="card empty" id="empty"><div class="big">🌱</div>
-      <p><b>No analysis yet.</b><br>Choose what you're checking, then upload an image or pick a sample.</p></div>
+    <div class="card empty" id="empty">      <p><b>No analysis yet.</b><br>Choose what you're checking, then upload an image or pick a sample.</p></div>
     <div id="result" hidden>
       <div class="warn" id="warn" hidden></div>
       <div class="stats" id="stats"></div>
@@ -471,7 +470,7 @@ async function run(){
   if($('gsd').value) fd.append('gsd', $('gsd').value);
   if($('crown').value) fd.append('crown_m', $('crown').value);
   $('err').style.display = 'none';
-  go.disabled = true; go.innerHTML = '<span class="spin"></span>Analyzing…';
+  go.disabled = true; go.innerHTML = '<span class="spin"></span>Analyzing...';
   try{
     const r = await fetch('/analyze', {method:'POST', body:fd});
     const d = await r.json();
@@ -483,7 +482,7 @@ async function run(){
 
 function show(d){
   $('empty').hidden = true; $('result').hidden = false;
-  $('warn').hidden = !d.warning; $('warn').textContent = d.warning ? '⚠️ ' + d.warning : '';
+  $('warn').hidden = !d.warning; $('warn').textContent = d.warning ? d.warning : '';
   $('stats').innerHTML = d.stats.map(s => `<div class="stat"><div class="k">${s.label}</div>
     <div class="v" style="${s.color ? `color:var(${s.color})` : ''}">${s.value}</div>
     ${s.bar != null ? `<div class="bar"><i style="width:${Math.max(0, Math.min(1, s.bar)) * 100}%;background:var(${s.color || '--brand'})"></i></div>` : ''}

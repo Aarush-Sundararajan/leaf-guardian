@@ -3,10 +3,13 @@ data/sentinel_data/*.tif
 __pycache__/
 data/sentinel_data/2022_aug/
 
-# Unblurred originals of photos containing people — never commit
+# Unblurred originals of photos containing people - never commit
 data/drone_imagery/_private_originals/
 
 # Local ML environment, datasets, and model weights
 .venv/
 ml/data/
 ml/runs/
+
+# Raw field flights (large); results are copied into docs/images/field
+data/drone_imagery/field_*/

@@ -41,7 +41,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--max-images', type=int, default=60)
     max_images = ap.parse_args().max_images
-    model, meta = load_model(os.path.join('ml', 'runs', 'health_v2', 'best.pt'))
+    model, meta = load_model(os.path.join('ml', 'runs', 'health_v3', 'best.pt'))
     rows, det_hit, det_total, n_img, auto_r = [], 0, 0, 0, []
     for f in sorted(glob.glob('ml/data/raw/larch_casebearer/*.parquet')):
         for batch in pq.ParquetFile(f).iter_batches(batch_size=8):
@@ -96,7 +96,7 @@ def main():
           f'({det_hit / det_total:.1%})')
     ratio = np.array([a / t for a, t in auto_r])
     print(f'  automatic crown radius / true radius: median {np.median(ratio):.2f} (IQR {np.percentile(ratio, 25):.2f}-{np.percentile(ratio, 75):.2f})')
-    out = os.path.join('ml', 'runs', 'health_v2', 'larch_eval.json')
+    out = os.path.join('ml', 'runs', 'health_v3', 'larch_eval.json')
     json.dump({'images': n_img, 'crowns': len(rows),
                'mean_damage': {k: float(v.mean()) for k, v in by.items()}, 'auc': res,
                'detection_recall': det_hit / det_total}, open(out, 'w'), indent=2)

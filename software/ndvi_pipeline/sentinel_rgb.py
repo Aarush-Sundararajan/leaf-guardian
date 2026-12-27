@@ -11,11 +11,11 @@ _PREFIX   = 'T10SEG_20220812T184931'
 
 
 def sat_rgb_cell_score(r_cell, g_cell, b_cell):
-    """Score vegetation health from satellite surface reflectance (0–1 float).
+    """Score vegetation health from satellite surface reflectance (0-1 float).
 
     Uses Excess Green (ExG = 2G − R − B) as a proxy for photosynthetically
     active cover.  Dense green vegetation reaches ~0.12; bare soil/urban sits
-    near 0; water goes slightly negative.  Ceiling of 0.12 normalises to 0–1.
+    near 0; water goes slightly negative.  Ceiling of 0.12 normalises to 0-1.
     """
     exg = 2.0 * g_cell - r_cell - b_cell
     return float(np.mean(np.clip(exg, 0.0, 0.12) / 0.12))
@@ -65,7 +65,7 @@ def compute_sentinel_rgb(b04_path, b03_path, b02_path, lat, lon, half_m, label, 
     plt.figure(figsize=(7, 7))
     plt.imshow(rgb_display)
     plt.axis('off')
-    plt.title(f'Sentinel-2 True Color (B04/B03/B02) — {label}')
+    plt.title(f'Sentinel-2 True Color (B04/B03/B02) - {label}')
     plt.tight_layout()
     plt.savefig(f'data/sentinel_data/color_images/sat_rgb_{label}.png', dpi=150, bbox_inches='tight')
     plt.close()

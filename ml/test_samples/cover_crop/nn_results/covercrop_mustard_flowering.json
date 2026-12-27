@@ -1,0 +1,22 @@
+{
+  "site": "mustard_flowering",
+  "mode": "cover_crop",
+  "crop": "brassica",
+  "decision": "Terminate now: brassicas are flowering. Cut before seed set.",
+  "notes": [
+    "Flowering first detected in mustard_flowering."
+  ],
+  "flights": [
+    {
+      "name": "mustard_flowering",
+      "date": null,
+      "stage": "Flowering",
+      "green_cover": 0.127,
+      "greenness": -0.0121,
+      "flowering": 0.0794,
+      "yellow_flowers": 0.0794,
+      "white_flowers": 0.0,
+      "mature": 0.4575
+    }
+  ]
+}

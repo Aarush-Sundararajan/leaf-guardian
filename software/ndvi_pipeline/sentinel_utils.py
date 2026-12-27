@@ -6,7 +6,7 @@ from rasterio.windows import Window
 def crop_band(path, lat, lon, half_m=1000):
     """Windowed-read a single-band raster cropped to a square centred on (lat, lon).
 
-    half_m: half the side length in metres (1000 → 2 km × 2 km crop).
+    half_m: half the side length in metres (1000 -> 2 km x 2 km crop).
     Returns a float64 array with DN scaled to surface reflectance (DN / 10000).
     """
     with rasterio.open(path) as f:

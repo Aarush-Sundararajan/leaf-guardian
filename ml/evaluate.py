@@ -28,7 +28,7 @@ from health_model import load_model, eval_transform
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--run', default='health_v2')
+    ap.add_argument('--run', default='health_v3')
     a = ap.parse_args()
     run_dir = os.path.join('ml', 'runs', a.run)
 

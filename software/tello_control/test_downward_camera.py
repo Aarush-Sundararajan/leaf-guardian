@@ -72,7 +72,7 @@ try:
             break
 
     if frame is None:
-        raise RuntimeError(f'No valid frame after {FLUSH_S + MAX_WAIT_S}s — stream may be stuck')
+        raise RuntimeError(f'No valid frame after {FLUSH_S + MAX_WAIT_S}s - stream may be stuck')
 
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     cv2.imwrite(RAW_PATH, frame)

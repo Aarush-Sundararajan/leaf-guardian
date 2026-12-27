@@ -295,7 +295,7 @@ def main():
     sys.stdout.reconfigure(encoding='utf-8')
     ap = argparse.ArgumentParser()
     ap.add_argument('site', help='orchard image (or folder of row.col.jpg photos)')
-    ap.add_argument('--run', default='health_v2')
+    ap.add_argument('--run', default='health_v3')
     ap.add_argument('--gsd', type=float, default=None, help='cm per pixel of the original image')
     ap.add_argument('--crown-m', type=float, default=None, help='typical crown diameter in meters (needs --gsd)')
     ap.add_argument('--crown-px', type=float, default=None, help='typical crown diameter in original-image pixels')

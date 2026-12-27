@@ -2,8 +2,8 @@
 RGB vegetation health scoring for drone imagery.
 
 Two independent per-cell indices:
-  HSV ratio  — green / (green + 0.5*yellow + brown + 1)
-  VARI       — (G-R)/(G+R-B+1e-10), Gitelson et al. 2002, normalised to 0-1
+  HSV ratio  - green / (green + 0.5*yellow + brown + 1)
+  VARI       - (G-R)/(G+R-B+1e-10), Gitelson et al. 2002, normalised to 0-1
 
 Combined score = average of both. Cells are classified into four tiers.
 """
@@ -45,7 +45,7 @@ _RECOMMENDATIONS = {
     TIER_MONITOR:  'Schedule visual inspection within 2 weeks',
     TIER_STRESSED: 'Prioritize irrigation and inspect for pests or disease within 1 week',
     TIER_CRITICAL: (
-        'Immediate intervention required — likely plant loss without action within 48 hours'
+        'Immediate intervention required - likely plant loss without action within 48 hours'
     ),
 }
 
@@ -135,12 +135,12 @@ def generate_health_report(scores, tiers, label, out_path):
     ]
 
     flagged = [
-        f'  Zone ({i+1},{j+1}): {tiers[i][j].upper()} — {get_recommendation(tiers[i][j])}'
+        f'  Zone ({i+1},{j+1}): {tiers[i][j].upper()} - {get_recommendation(tiers[i][j])}'
         for i in range(n_rows)
         for j in range(n_cols)
         if tiers[i][j] in (TIER_STRESSED, TIER_CRITICAL)
     ]
-    lines += flagged if flagged else ['  None — all zones Healthy or Monitor.']
+    lines += flagged if flagged else ['  None - all zones Healthy or Monitor.']
 
     lines += [
         sep,
@@ -192,7 +192,7 @@ def rgb_health_grid(image_path, grid_size=4, label='test'):
     _, ax = plt.subplots(figsize=(7, 7))
     im = ax.imshow(masked, cmap=cmap, vmin=0, vmax=1)
     plt.colorbar(im, ax=ax, label='Health Score (0-1)')
-    ax.set_title(f'RGB Grid Health Map — {label} ({grid_size}x{grid_size})')
+    ax.set_title(f'RGB Grid Health Map - {label} ({grid_size}x{grid_size})')
 
     for i in range(grid_size):
         for j in range(grid_size):

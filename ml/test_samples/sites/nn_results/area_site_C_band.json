@@ -2,20 +2,20 @@
   "site": "site_C_band",
   "model": "convnext_tiny.fb_in22k_ft_in1k",
   "kind": "site",
-  "overall_health": 0.39252254366874695,
-  "plant_cover": 0.9625360107421875,
+  "overall_health": 0.4369931221008301,
+  "plant_cover": 0.9628898069236865,
   "tier_counts": {
     "Critical": 0,
-    "Action Needed": 1,
-    "Monitor": 0,
+    "Action Needed": 0,
+    "Monitor": 1,
     "Healthy": 0
   },
   "plants": [
     {
-      "score": 0.3927139341831207,
-      "tier": "Action Needed",
+      "score": 0.4371980130672455,
+      "tier": "Monitor",
       "pixels": 1569858,
-      "size": "95.8% of site",
+      "size": "95.9% of site",
       "location": "center",
       "center_xy": [
         633,
@@ -26,29 +26,29 @@
   ],
   "problem_areas": [
     {
-      "score": 0.09615277498960495,
+      "score": 0.11826777458190918,
       "tier": "Critical",
-      "pixels": 856944,
-      "size": "52.3% of site",
+      "pixels": 803807,
+      "size": "49.1% of site",
       "location": "center",
       "center_xy": [
-        654,
-        727
+        651,
+        735
       ],
-      "priority": 774546.456389308,
+      "priority": 708742.5349166393,
       "rank": 1
     },
     {
-      "score": 0.29919230937957764,
+      "score": 0.31642553210258484,
       "tier": "Action Needed",
-      "pixels": 19167,
-      "size": "1.2% of site",
+      "pixels": 9295,
+      "size": "0.6% of site",
       "location": "upper-left",
       "center_xy": [
-        315,
-        63
+        327,
+        51
       ],
-      "priority": 13432.381006121635,
+      "priority": 6353.824679106474,
       "rank": 2
     }
   ]

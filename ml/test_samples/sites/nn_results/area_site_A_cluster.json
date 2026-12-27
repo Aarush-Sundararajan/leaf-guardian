@@ -2,8 +2,8 @@
   "site": "site_A_cluster",
   "model": "convnext_tiny.fb_in22k_ft_in1k",
   "kind": "site",
-  "overall_health": 0.7414091229438782,
-  "plant_cover": 0.8503460693359375,
+  "overall_health": 0.7256113290786743,
+  "plant_cover": 0.850361639922606,
   "tier_counts": {
     "Critical": 1,
     "Action Needed": 2,
@@ -12,7 +12,7 @@
   },
   "plants": [
     {
-      "score": 0.0692376121878624,
+      "score": 0.0974712073802948,
       "tier": "Critical",
       "pixels": 47721,
       "size": "2.9% of site",
@@ -24,7 +24,7 @@
       "id": 1
     },
     {
-      "score": 0.27284005284309387,
+      "score": 0.32250550389289856,
       "tier": "Action Needed",
       "pixels": 96485,
       "size": "5.9% of site",
@@ -36,10 +36,10 @@
       "id": 2
     },
     {
-      "score": 0.3821244239807129,
+      "score": 0.3499041199684143,
       "tier": "Action Needed",
       "pixels": 135167,
-      "size": "8.2% of site",
+      "size": "8.3% of site",
       "location": "upper-left",
       "center_xy": [
         133,
@@ -48,7 +48,7 @@
       "id": 3
     },
     {
-      "score": 0.5632056593894958,
+      "score": 0.5596410632133484,
       "tier": "Monitor",
       "pixels": 143603,
       "size": "8.8% of site",
@@ -60,7 +60,7 @@
       "id": 4
     },
     {
-      "score": 0.60466468334198,
+      "score": 0.6019957065582275,
       "tier": "Monitor",
       "pixels": 121011,
       "size": "7.4% of site",
@@ -72,19 +72,7 @@
       "id": 5
     },
     {
-      "score": 0.9057765603065491,
-      "tier": "Healthy",
-      "pixels": 143970,
-      "size": "8.8% of site",
-      "location": "lower-center",
-      "center_xy": [
-        794,
-        1098
-      ],
-      "id": 6
-    },
-    {
-      "score": 0.9340392351150513,
+      "score": 0.8207268118858337,
       "tier": "Healthy",
       "pixels": 39563,
       "size": "2.4% of site",
@@ -93,10 +81,22 @@
         371,
         847
       ],
+      "id": 6
+    },
+    {
+      "score": 0.8883012533187866,
+      "tier": "Healthy",
+      "pixels": 143970,
+      "size": "8.8% of site",
+      "location": "lower-center",
+      "center_xy": [
+        794,
+        1098
+      ],
       "id": 7
     },
     {
-      "score": 0.9497488737106323,
+      "score": 0.9084290862083435,
       "tier": "Healthy",
       "pixels": 114342,
       "size": "7.0% of site",
@@ -108,19 +108,7 @@
       "id": 8
     },
     {
-      "score": 0.9575473070144653,
-      "tier": "Healthy",
-      "pixels": 498219,
-      "size": "30.4% of site",
-      "location": "middle-right",
-      "center_xy": [
-        965,
-        469
-      ],
-      "id": 9
-    },
-    {
-      "score": 0.9721882939338684,
+      "score": 0.9221388697624207,
       "tier": "Healthy",
       "pixels": 30420,
       "size": "1.9% of site",
@@ -129,34 +117,46 @@
         84,
         821
       ],
+      "id": 9
+    },
+    {
+      "score": 0.9401311874389648,
+      "tier": "Healthy",
+      "pixels": 498219,
+      "size": "30.4% of site",
+      "location": "middle-right",
+      "center_xy": [
+        965,
+        469
+      ],
       "id": 10
     }
   ],
   "problem_areas": [
     {
-      "score": 0.13640639185905457,
+      "score": 0.1549803465604782,
       "tier": "Critical",
-      "pixels": 219461,
-      "size": "13.4% of site",
+      "pixels": 217101,
+      "size": "13.3% of site",
       "location": "upper-left",
       "center_xy": [
-        279,
-        283
+        272,
+        273
       ],
-      "priority": 189525.11683622003,
+      "priority": 183454.61178137362,
       "rank": 1
     },
     {
-      "score": 0.10129894316196442,
+      "score": 0.13695523142814636,
       "tier": "Critical",
-      "pixels": 78853,
-      "size": "4.8% of site",
+      "pixels": 72617,
+      "size": "4.4% of site",
       "location": "lower-right",
       "center_xy": [
-        1137,
-        1130
+        1140,
+        1141
       ],
-      "priority": 70865.27443484962,
+      "priority": 62671.721959382296,
       "rank": 2
     }
   ]

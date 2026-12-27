@@ -64,7 +64,7 @@ for ax, disc, title in zip(
 plt.colorbar(im, ax=axes[1], label='|RGB score − NDVI score|')
 plt.suptitle(
     'Saturation filter effect on water-channel misclassification\n'
-    'Coyote Hills area — Sentinel-2 true-color PNG, 2022-Aug',
+    'Coyote Hills area - Sentinel-2 true-color PNG, 2022-Aug',
     fontsize=11,
 )
 plt.tight_layout()

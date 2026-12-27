@@ -54,6 +54,21 @@ AGML = {
         'Anthracnose': S, 'Caterpillars_Infestation': S, 'Cercospora_Leaf': S,
         'Citrus': DROP, 'Healthy': H, 'Healthy_Leaf': H, 'Leaf_Curl': S,
         'Leaf_Spot': S, 'Sooty_Mold': S, 'Heathy_Leaf': H},
+    # --- added for v3: tree and shrub leaves, with dieback / dry-leaf / deficiency classes ---
+    'apple_leaf_disease_classification': {'Alternaria': S, 'Apple_Mosaic': S, 'Healthy': H},
+    'date_palm_leaf_disease_classification': {
+        'Black Scorch': S, 'Fusarium Wilt': S, 'Healthy sample': H, 'Leaf Spots': S, 'Magnesium Deficiency': S,
+        'Manganese Deficiency': S, 'Parlatoria Blanchardi': S, 'Potassium Deficiency': S, 'Rachis Blight': S},
+    'grape_leaf_disease_classification': {
+        'Bacterial Leaf Spot': S, 'Downy Mildew': S, 'Healthy Leaves': H, 'Powdery Mildew': S},
+    'MangoLeafBD_disease_classification': {
+        'Anthracnose': S, 'Bacterial Canker': S, 'Cutting Weevil': S, 'Die Back': S, 'Gall Midge': S,
+        'Healthy': H, 'Powdery Mildew': S, 'Sooty Mould': S},
+    'fig_leaf_ficus_worm_classification': {'healthy': H, 'infected': S},
+    'bay_leaf_disease_classification': {'Disease': S, 'Dry Leaf': S, 'Healthy': H},
+    'lemon_leaf_disease_classification': {
+        'Anthracnose': S, 'Bacterial Blight': S, 'Citrus Canker': S, 'Curl Virus': S, 'Deficiency Leaf': S,
+        'Dry Leaf': S, 'Healthy Leaf': H, 'Sooty Mould': S, 'Spider Mites': S},
 }
 
 
@@ -151,27 +166,66 @@ def process_inat(job):
     return out, Counter()
 
 
+LARCH = 'larch_casebearer'
+
+
+def process_larch(job):
+    """Overhead drone crops of individual tree crowns (Forest Damages - Larch Casebearer, via AgML).
+    healthy_larch -> healthy, high_damage -> stressed; light damage, other species and tiny boxes are dropped.
+    Crops keep the dataset's own train / val / test split, so crowns from one drone image never straddle splits."""
+    f, tmp = job
+    keep, out = {0: H, 2: S}, []
+    shard = os.path.splitext(os.path.basename(f))[0]
+    n = 0
+    for batch in pq.ParquetFile(f).iter_batches(batch_size=8):
+        for row in batch.to_pylist():
+            img = Image.open(io.BytesIO(row['image']['bytes'])).convert('RGB')
+            for (x, y, w, h), c in zip(row['objects']['bbox'], row['objects']['categories']):
+                if c not in keep or min(w, h) < 48:
+                    continue
+                m = 0.1 * max(w, h)
+                crop = img.crop((max(0, x - m), max(0, y - m), min(img.width, x + w + m), min(img.height, y + h + m)))
+                path = os.path.join(tmp, f'{LARCH}__{shard}_{n}.jpg')
+                crop.save(path, quality=90)
+                out.append((LARCH, keep[c], path, row['split']))
+                n += 1
+    return out, Counter()
+
+
 def main():
+    import argparse
     from concurrent.futures import ProcessPoolExecutor
 
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--add', nargs='+', default=None,
+                    help='only process these sources and ADD them to the existing splits (keeps the current '
+                         'train/val/test images where they are, so older models can be compared fairly)')
+    only = ap.parse_args().add
+    use = lambda name: only is None or name in only   # noqa: E731
     random.seed(SEED)
     items = defaultdict(list)          # (source, label) -> [image paths]
     tmp = os.path.join(OUT, '_all')
     os.makedirs(tmp, exist_ok=True)
     unknown = Counter()
+    fixed = {}                         # image path -> split, for sources that bring their own split
 
-    pq_jobs = [(name, f, tmp) for name in AGML for f in sorted(glob.glob(os.path.join(RAW, name, '*.parquet')))]
+    pq_jobs = [(name, f, tmp) for name in AGML if use(name)
+               for f in sorted(glob.glob(os.path.join(RAW, name, '*.parquet')))]
     pd_jobs = [(folder, s, tmp) for s in ('train', 'test')
-               for folder in sorted(glob.glob(os.path.join(RAW, 'PlantDoc', s, '*')))]
-    inat_jobs = [(os.path.join(RAW, INAT, lab), tmp) for lab in (H, S) if os.path.isdir(os.path.join(RAW, INAT, lab))]
+               for folder in sorted(glob.glob(os.path.join(RAW, 'PlantDoc', s, '*')))] if use('PlantDoc') else []
+    inat_jobs = [(os.path.join(RAW, INAT, lab), tmp) for lab in (H, S)
+                 if use(INAT) and os.path.isdir(os.path.join(RAW, INAT, lab))]
+    larch_jobs = [(f, tmp) for f in sorted(glob.glob(os.path.join(RAW, LARCH, '*.parquet')))] if use(LARCH) else []
     with ProcessPoolExecutor(max_workers=min(16, os.cpu_count())) as ex:
         results = (list(ex.map(process_parquet, pq_jobs)) + list(ex.map(process_plantdoc, pd_jobs))
-                   + list(ex.map(process_inat, inat_jobs)))
+                   + list(ex.map(process_inat, inat_jobs)) + list(ex.map(process_larch, larch_jobs)))
     for out, unk in results:
         unknown.update(unk)
-        for source, label, path in out:
+        for source, label, path, *split in out:
             items[(source, label)].append(path)
-    for source in list(AGML) + ['PlantDoc', INAT]:
+            if split:
+                fixed[path] = split[0]
+    for source in [x for x in list(AGML) + ['PlantDoc', INAT, LARCH] if use(x)]:
         print(f'{source}: {sum(len(v) for k, v in items.items() if k[0] == source)} images')
 
     if unknown:
@@ -179,10 +233,17 @@ def main():
 
     counts = Counter()
     for (source, label), paths in items.items():
-        random.shuffle(paths)
-        n = len(paths)
-        n_val, n_test = max(1, n // 10), max(1, n // 10)
-        splits = {'test': paths[:n_test], 'val': paths[n_test:n_test + n_val], 'train': paths[n_test + n_val:]}
+        if only is None:
+            random.shuffle(paths)
+        else:                          # added sources get their own seed, independent of what else is processed
+            paths.sort()
+            random.Random(f'{SEED}-{source}-{label}').shuffle(paths)
+        if paths and paths[0] in fixed:
+            splits = {sp: [p for p in paths if fixed[p] == sp] for sp in ('test', 'val', 'train')}
+        else:
+            n = len(paths)
+            n_val, n_test = max(1, n // 10), max(1, n // 10)
+            splits = {'test': paths[:n_test], 'val': paths[n_test:n_test + n_val], 'train': paths[n_test + n_val:]}
         for split, ps in splits.items():
             d = os.path.join(OUT, split, label)
             os.makedirs(d, exist_ok=True)
@@ -191,9 +252,13 @@ def main():
             counts[(split, label)] += len(ps)
     os.rmdir(tmp)
 
-    print('\nFinal split sizes:')
+    print('\nAdded this run:' if only else '\nFinal split sizes:')
     for split in ('train', 'val', 'test'):
         print(f'  {split:5s}  healthy={counts[(split, H)]:6d}  stressed={counts[(split, S)]:6d}')
+    if only:
+        print('Totals now:')
+        for split in ('train', 'val', 'test'):
+            print(f'  {split:5s}  ' + '  '.join(f'{lab}={len(os.listdir(os.path.join(OUT, split, lab))):6d}' for lab in (H, S)))
 
 
 if __name__ == '__main__':

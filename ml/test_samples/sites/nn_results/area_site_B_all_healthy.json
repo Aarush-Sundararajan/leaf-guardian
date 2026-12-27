@@ -2,8 +2,8 @@
   "site": "site_B_all_healthy",
   "model": "convnext_tiny.fb_in22k_ft_in1k",
   "kind": "site",
-  "overall_health": 0.7117020487785339,
-  "plant_cover": 0.9628179931640625,
+  "overall_health": 0.7450699210166931,
+  "plant_cover": 0.9652074471469899,
   "tier_counts": {
     "Critical": 0,
     "Action Needed": 0,
@@ -12,7 +12,7 @@
   },
   "plants": [
     {
-      "score": 0.5260330438613892,
+      "score": 0.6132741570472717,
       "tier": "Monitor",
       "pixels": 348226,
       "size": "21.3% of site",
@@ -24,10 +24,10 @@
       "id": 1
     },
     {
-      "score": 0.759873628616333,
+      "score": 0.7815951108932495,
       "tier": "Healthy",
       "pixels": 870217,
-      "size": "53.1% of site",
+      "size": "53.2% of site",
       "location": "upper-center",
       "center_xy": [
         743,
@@ -36,7 +36,7 @@
       "id": 2
     },
     {
-      "score": 0.7775872945785522,
+      "score": 0.786007821559906,
       "tier": "Healthy",
       "pixels": 350337,
       "size": "21.4% of site",
@@ -50,56 +50,43 @@
   ],
   "problem_areas": [
     {
-      "score": 0.20298084616661072,
+      "score": 0.22890248894691467,
       "tier": "Action Needed",
-      "pixels": 107988,
-      "size": "6.6% of site",
+      "pixels": 96218,
+      "size": "5.9% of site",
       "location": "middle-right",
       "center_xy": [
-        1114,
-        480
+        1128,
+        477
       ],
-      "priority": 86068.50438416004,
+      "priority": 74193.46031850576,
       "rank": 1
     },
     {
-      "score": 0.15819719433784485,
-      "tier": "Critical",
-      "pixels": 90986,
-      "size": "5.6% of site",
+      "score": 0.2133662849664688,
+      "tier": "Action Needed",
+      "pixels": 86450,
+      "size": "5.3% of site",
       "location": "lower-left",
       "center_xy": [
-        148,
-        1132
+        142,
+        1134
       ],
-      "priority": 76592.27007597685,
+      "priority": 68004.48466464877,
       "rank": 2
     },
     {
-      "score": 0.32604631781578064,
+      "score": 0.30543869733810425,
       "tier": "Action Needed",
-      "pixels": 38567,
-      "size": "2.4% of site",
-      "location": "middle-left",
-      "center_xy": [
-        203,
-        566
-      ],
-      "priority": 25992.371660798788,
-      "rank": 3
-    },
-    {
-      "score": 0.3052893280982971,
-      "tier": "Action Needed",
-      "pixels": 12077,
-      "size": "0.7% of site",
+      "pixels": 23596,
+      "size": "1.4% of site",
       "location": "lower-right",
       "center_xy": [
-        1197,
-        1192
+        1156,
+        1190
       ],
-      "priority": 8390.020784556866,
-      "rank": 4
+      "priority": 16388.868497610092,
+      "rank": 3
     }
   ]
 }

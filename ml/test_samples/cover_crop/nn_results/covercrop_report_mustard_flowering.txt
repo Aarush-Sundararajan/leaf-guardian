@@ -1,0 +1,19 @@
+================================================================
+LEAF GUARDIAN COVER CROP REPORT
+Plot: mustard_flowering   |   crop type: brassica
+Date: 2026-11-07 20:50   |   flights analyzed: 1
+================================================================
+RECOMMENDATION
+  Terminate now: brassicas are flowering. Cut before seed set.
+  - Flowering first detected in mustard_flowering.
+================================================================
+FLIGHTS (oldest first)
+  date        green cover  greenness  flowering  straw/drying  stage
+  mustard_fl         13%      -0.01       7.9%           46%   Flowering
+================================================================
+NOTES
+  Termination timing: cereals around boot-heading (~18-24 in for rye); brassicas at first flowering.
+  Height cannot be measured from a single overhead photo. To track height, fly overlapping photos
+  and build a 3D canopy height model (e.g. with OpenDroneMap), or photograph a marked pole in the plot.
+  Flowering detection looks for bright yellow (mustard, canola) and white (radish) flowers.
+================================================================
