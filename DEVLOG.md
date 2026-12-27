@@ -123,3 +123,6 @@ Also wrote the Tello mission script today even without the drone in hand. It fli
 - The field flight showed the model needs overhead training data. Added 11,396 overhead tree crowns and six tree and shrub leaf datasets
 - Trained v3 on 71,611 photos. The laptop went to sleep twice mid-run, so the saved model is from epoch 6 of 10
 - v3 vs v2 on the same test photos: overhead tree crowns 99.7% vs 38.6%, natives the same at 90%, overall 96.7% vs 74.6%
+
+## December 26, 2026
+- Reran v3 training for the full schedule with the laptop kept awake. Test accuracy 97.0% vs 96.7% for the cut-off run, natives 89.2% vs 90.0%. No real difference, so the cut-off checkpoint stays as the default

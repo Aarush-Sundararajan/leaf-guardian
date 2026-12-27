@@ -25,7 +25,7 @@ What changed between versions:
 - v2 was worse than a coin flip on overhead tree crowns. My first field flight made it obvious the model needed overhead data, so v3 added 11,396 crowns cropped from drone images.
 - v3 gave up about one point on the original datasets. I think that is a fair trade.
 
-One caveat on v3: training was cut off after 6 of 10 epochs because my laptop went to sleep, twice. The saved checkpoint is from the last completed epoch (97.0% validation accuracy). A full run would probably be slightly better.
+One note on v3: the first run was cut off after 6 of 10 epochs because my laptop went to sleep, twice, and the results here come from that checkpoint. I later ran the full schedule to check. It scored 97.0% on the test photos against 96.7%, with natives at 89.2% against 90.0%, which is inside the noise, so I kept the original checkpoint rather than redo every figure for no real gain.
 
 <p align="center">
   <img src="figures/training_curve.png" width="56%" alt="Validation accuracy by epoch for v1, v2 and v3">
