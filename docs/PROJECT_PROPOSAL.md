@@ -1,6 +1,6 @@
 # LEAF Guardian: project proposal
 
-Aarush Sundararajan, in partnership with CA LEAF (California native plant restoration).
+Aarush Sundararajan, in partnership with CORE (California Orchard Restoration Experiment).
 Last updated December 2026.
 
 ## Summary
@@ -15,7 +15,7 @@ In one sentence: I want a volunteer with no botany or drone training to be able 
 
 ### Who has it
 
-The person I am building for is the site coordinator at a small environmental nonprofit like CA LEAF. Typically they:
+The person I am building for is the site coordinator at a small restoration group like CORE. Typically they:
 
 - look after 5 to 20 planting sites
 - work with a budget of roughly $30,000 to $150,000 a year, most of it spent on plants and events
@@ -61,7 +61,7 @@ The real competitor is a volunteer walking the site. LEAF Guardian has to be che
 
 Each area is rated Healthy, Monitor, Action Needed or Critical, with a suggested action for each.
 
-The health model is a ConvNeXt-Tiny network fine-tuned on about 72,000 public photos labeled healthy or stressed, including California native plants and overhead drone images. On top of it there are two tools CA LEAF asked for: a per-tree check for limb dieback (they have Eutypa in their apricot trees) and a cover crop check that tracks growth and flowering to time termination.
+The health model is a ConvNeXt-Tiny network fine-tuned on about 72,000 public photos labeled healthy or stressed, including California native plants and overhead drone images. On top of it there are two tools CORE asked for: a per-tree check for limb dieback (they have Eutypa in their apricot trees) and a cover crop check that tracks growth and flowering to time termination.
 
 ## Where the project is
 
@@ -105,7 +105,7 @@ Claims like "cheaper", "less training" and "catches problems earlier" need numbe
 | Early detection | Stop watering a test patch, survey it regularly, and record how many days before visible symptoms the tool flags it |
 | Cost | Total hardware and software cost against the alternatives |
 
-I have started collecting feedback from the people who would use it. CA LEAF's first requests (Eutypa in apricots, cover crop timing) changed what I built in November. I plan to keep asking the same questions of other groups: how they monitor now, what is hardest, how long it takes, and whether this would actually help.
+I have started collecting feedback from the people who would use it. CORE's first requests (Eutypa in apricots, cover crop timing) changed what I built in November. I plan to keep asking the same questions of other groups: how they monitor now, what is hardest, how long it takes, and whether this would actually help.
 
 ## Timeline
 
@@ -114,7 +114,7 @@ I have started collecting feedback from the people who would use it. CA LEAF's f
 | Summer 2026 (done) | Satellite pipeline, photo stitching, rule-based scoring, Tello grid flights |
 | Fall 2026 (done) | Health model v1 to v3, site analysis tools, web app, first field flight |
 | Winter 2026 to 27 | Repeat flights with proper overlap, label my own photos, build the custom drone |
-| Spring and summer 2027 | GPS waypoint surveys at CA LEAF sites, near-infrared camera, re-test tree dieback in leaf, early-detection experiment |
+| Spring and summer 2027 | GPS waypoint surveys at CORE sites, near-infrared camera, re-test tree dieback in leaf, early-detection experiment |
 | After that | Paper and a public labeled dataset |
 
 ## Budget
@@ -142,7 +142,7 @@ The custom drone comes to about $660.
 ## What I hope comes out of it
 
 - A working, documented system a small nonprofit could run for a few hundred dollars.
-- Measured results from real CA LEAF sites.
+- Measured results from real CORE sites.
 - A labeled set of California native plant health photos. None exists publicly today.
 - A paper describing the method and how it compares with satellite and manual monitoring.
 

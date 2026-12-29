@@ -3,7 +3,7 @@
 ## June 9, 2026
 - Created GitHub repo `leaf-guardian` with initial folder structure
 - Installed djitellopy, opencv-python, numpy, matplotlib via `py -m pip`
-- Sent CA LEAF outreach email requesting domain expertise on plant stress 
+- Sent CORE outreach email requesting domain expertise on plant stress 
   indicators, species survival rates, and seasonal monitoring priorities
 - Ordered Camrise Tello Boost Combo (drone + 3 batteries + charging hub)
 - Added `.gitignore` for large raw data files
@@ -12,7 +12,7 @@
 ## June 10, 2026
 - Created Copernicus Data Space account
 - Located Coyote Hills Regional Park (37.5579, -122.0656) as placeholder 
-  CA LEAF site for pipeline development
+  CORE site for pipeline development
 - Downloaded first Sentinel-2 L2A scene (Aug 12, 2022)
 - Built `sentinel_ndvi.py` - reads B04 (red) and B08 (NIR) bands, computes 
   NDVI, outputs color-coded PNG
@@ -73,7 +73,7 @@ The fix for the green water misclassification was simpler than expected - added 
 
 Also reorganized the data folder since things were getting messy - split sentinel_data into color_images, grid_analyses, and combined_maps subfolders instead of everything dumped in one place. Pulled the cropping logic that was duplicated between sentinel_ndvi.py and sentinel_rgb.py into one shared function (sentinel_utils.py) so both scripts crop the exact same area every time - no more wondering if NDVI and RGB are actually looking at the same patch of ground.
 
-Re-centered the crop again (37.552707N, 122.092559W) but it's still picking up some bay water - mean NDVI came out to 0.122. Decided not to keep chasing a "clean" crop with zero water, since CA LEAF sites near wetlands probably look like this too. Better to deal with it honestly than pretend it away.
+Re-centered the crop again (37.552707N, 122.092559W) but it's still picking up some bay water - mean NDVI came out to 0.122. Decided not to keep chasing a "clean" crop with zero water, since CORE sites near wetlands probably look like this too. Better to deal with it honestly than pretend it away.
 
 The actual useful output today was figuring out what the discrepancy map is telling us. Wrote it down as a simple rule of thumb:
 - High NDVI but low RGB = dry grass (the NIR signal sticks around even after it stops looking green)
@@ -107,7 +107,7 @@ Also wrote the Tello mission script today even without the drone in hand. It fli
 - Built a small web app so I can drop in a photo and see the analysis
 
 ## November 7, 2026
-- Talked with people at CA LEAF. Two things they want: spotting Eutypa dieback in their apricot trees, and knowing when to terminate cover crops
+- Talked with people at CORE. Two things they want: spotting Eutypa dieback in their apricot trees, and knowing when to terminate cover crops
 - Wrote `analyze_orchard.py` (per-tree dieback pattern) and `cover_crop.py` (green cover, flowering, drying)
 - The orchard tool got 16 of 16 on a mock orchard I made. That is an easy test and I know it
 - Found that dry soil was being counted as plants everywhere. Fixed the color rule

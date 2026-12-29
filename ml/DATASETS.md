@@ -312,4 +312,4 @@ ds = load_dataset("Project-AgML/soybean_leaf_wilt_classification_2")
 
 California datasets (Nature Multi-View, iNaturalist, Detka et al.) label the species but not its health. Datasets with health labels cover crops grown somewhere else. Nothing public has both.
 
-My plan is to fill that gap with my own data: fly CA LEAF sites, label the photos zone by zone with `label_tool.py`, fine-tune on them, and publish the labeled set.
+My plan is to fill that gap with my own data: fly CORE sites, label the photos zone by zone with `label_tool.py`, fine-tune on them, and publish the labeled set.

@@ -91,9 +91,9 @@ Window size matters. A photo filled by one plant needs big windows (`--closeup`)
 
 `analyze_site.py` is the older version that scores a fixed grid. I kept it because the grid lines up with the mock-site answer keys.
 
-## Tools built for CA LEAF
+## Tools built for CORE
 
-CA LEAF asked for two things in November 2026.
+CORE asked for two things in November 2026.
 
 ### Tree dieback screening (`analyze_orchard.py`)
 
@@ -179,7 +179,7 @@ The datasets (about 30 GB) and model weights (about 110 MB per version) stay on 
 | `train.py`, `evaluate.py`, `compare_models.py` | Train and test a model |
 | `health_model.py` | Load a model and score crops |
 | `analyze_areas.py`, `analyze_site.py` | Whole-site analysis, by area or by grid |
-| `analyze_orchard.py`, `cover_crop.py` | The two CA LEAF tools |
+| `analyze_orchard.py`, `cover_crop.py` | The two CORE tools |
 | `app.py` | Web app |
 | `label_tool.py` | Label grid cells from my own photos |
 | `predict.py`, `make_test_samples.py`, `make_mock_orchard.py`, `eval_larch.py`, `eval_cover_crop.py`, `compare_on_site_photos.py` | Tests and test data |

@@ -6,7 +6,7 @@
 
 LEAF Guardian is my project to help small restoration nonprofits keep track of plant health with a cheap drone. The drone photographs a planting site from above, software stitches the photos into one map, and a neural network marks the areas that look stressed so volunteers know where to go first.
 
-I started it after volunteering with CA LEAF, a California native plant restoration group. It is still research. Some parts work well, some have only been tested on mock data, and one failed on its first real flight. I try to be clear below about which is which.
+I am building it with CORE, the California Orchard Restoration Experiment. It is still research. Some parts work well, some have only been tested on mock data, and one failed on its first real flight. I try to be clear below about which is which.
 
 More detail: [project proposal](docs/PROJECT_PROPOSAL.md), [machine learning notes](ml/README.md), [dataset list](ml/DATASETS.md), [dev log](DEVLOG.md).
 
@@ -73,7 +73,7 @@ What I learned from it:
 - The per-tree dieback check failed. The trees were dropping their leaves for winter, the shadows were long, and the tool read bare soil as dead canopy. It needs trees in leaf.
 - I flew too low with too little overlap. At 6 to 10 m each photo covers about 11 by 6 m, and I moved about that far between shots, so the mosaics have gaps. Next time I will fly near 20 m with about 70% overlap, closer to midday.
 
-**Requests from CA LEAF.** When I showed them the project they asked for two things: a way to spot Eutypa dieback in their roughly 40 apricot trees, and help timing when to cut down (terminate) their cover crops. Both now exist as early tools. See the [ML notes](ml/README.md#tools-built-for-ca-leaf).
+**Requests from CORE.** When I showed them the project they asked for two things: a way to spot Eutypa dieback in their roughly 40 apricot trees, and help timing when to cut down (terminate) their cover crops. Both now exist as early tools. See the [ML notes](ml/README.md#tools-built-for-core).
 
 **Try it.** There is a small local web app. Drop in a photo and it returns the map, the heatmap, a ranked list of areas to check and a report.
 
@@ -171,4 +171,4 @@ leaf-guardian/
 
 ---
 
-Aarush Sundararajan, in partnership with CA LEAF.
+Aarush Sundararajan, in partnership with CORE (California Orchard Restoration Experiment).
